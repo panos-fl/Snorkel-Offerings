@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Snorkel AI — Engagement Hub</title>
+<style>* { margin: 0; padding: 0; box-sizing: border-box; } body { -webkit-font-smoothing: antialiased; }</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+/* ───────────────────────── Shared Components ───────────────────────── */
+
+const CheckIcon = () => (<svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ flexShrink: 0, marginTop: 2 }}><circle cx="9" cy="9" r="9" fill="#0f172a" /><path d="M5.5 9.5L7.5 11.5L12.5 6.5" stroke="#f8fafc" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>);
+const XIcon = () => (<svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ flexShrink: 0, marginTop: 2 }}><circle cx="9" cy="9" r="9" fill="#dc2626" /><path d="M6 6L12 12M12 6L6 12" stroke="#f8fafc" strokeWidth="1.8" strokeLinecap="round" /></svg>);
+const WarnIcon = () => (<svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ flexShrink: 0, marginTop: 2 }}><circle cx="9" cy="9" r="9" fill="#d97706" /><path d="M9 5.5V10" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" /><circle cx="9" cy="12.5" r="1" fill="#fff" /></svg>);
+const SectionLabel = ({ children }) => (<div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 2, color: "#2563eb", textTransform: "uppercase", marginBottom: 16, paddingBottom: 8, borderBottom: "1px solid #e2e8f0" }}>{children}</div>);
+
+const PhaseCard = ({ number, title, description, outputs }) => (
+  <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "28px 28px 24px", position: "relative", overflow: "hidden" }}>
+    <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#0f172a" }} />
+    <div style={{ marginBottom: 6 }}>
+      <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: "#94a3b8", letterSpacing: 1 }}>PHASE {number}</span>
+    </div>
+    <h3 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 22, fontWeight: 400, color: "#0f172a", margin: "0 0 12px" }}>{title}</h3>
+    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.65, color: "#475569", margin: "0 0 16px" }}>{description}</p>
+    {outputs && (<div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 14 }}>
+      <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1.5, textTransform: "uppercase" }}>Deliverables</span>
+      <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 6 }}>
+        {outputs.map((o, i) => (<div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}><span style={{ color: "#2563eb", fontSize: 14, marginTop: 1 }}>→</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#334155", lineHeight: 1.5 }}>{o}</span></div>))}
+      </div>
+    </div>)}
+  </div>
+);
+
+const DimCard = ({ icon, title, subtitle, items, color }) => (
+  <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "24px 24px 20px", position: "relative", overflow: "hidden" }}>
+    <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: color || "#0f172a" }} />
+    <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
+      <span style={{ fontSize: 20 }}>{icon}</span>
+      <h3 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#0f172a", margin: 0 }}>{title}</h3>
+    </div>
+    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", margin: "0 0 14px", lineHeight: 1.5 }}>{subtitle}</p>
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      {items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><span style={{ color: "#2563eb", fontSize: 12, marginTop: 3, flexShrink: 0 }}>●</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.55 }}>{it}</span></div>))}
+    </div>
+  </div>
+);
+
+const BulletList = ({ items }) => (<div style={{ display: "flex", flexDirection: "column", gap: 14 }}>{items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><span style={{ color: "#2563eb", fontSize: 14, marginTop: 2, flexShrink: 0 }}>→</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}</div>);
+const FlagList = ({ items }) => (<div style={{ display: "flex", flexDirection: "column", gap: 10 }}>{items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><span style={{ color: "#dc2626", fontWeight: 700, fontSize: 16, marginTop: -1, flexShrink: 0 }}>⚑</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}</div>);
+
+const DeliverableBox = ({ items }) => (
+  <div style={{ background: "#0f172a", borderRadius: 10, padding: "32px 32px 28px", marginBottom: 48 }}>
+    <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 2, color: "#2563eb", textTransform: "uppercase", marginBottom: 20 }}>What you walk away with</div>
+    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      {items.map((it, i) => (<div key={i} style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#e2e8f0" }}><span style={{ color: "#2563eb" }}>◆</span>{it}</div>))}
+    </div>
+  </div>
+);
+
+const TimelineBox = ({ weeks, detail }) => (
+  <div style={{ background: "#f1f5f9", borderRadius: 10, border: "1px solid #e2e8f0", padding: "24px 28px" }}>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div>
+        <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 2, color: "#2563eb", textTransform: "uppercase", marginBottom: 6 }}>Typical timeline</div>
+        <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 28, color: "#0f172a" }}>{weeks}</div>
+      </div>
+      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", textAlign: "right", lineHeight: 1.5 }}>{detail}</div>
+    </div>
+  </div>
+);
+
+const TIER_MAP = {
+  S: { label: "Targeted", color: "#059669", bg: "#dcfce7", fill: "rgba(74, 136, 74, 0.12)" },
+  M: { label: "Substantial", color: "#2563eb", bg: "#dbeafe", fill: "rgba(74, 111, 165, 0.15)" },
+  L: { label: "Comprehensive", color: "#d97706", bg: "#fef3c7", fill: "rgba(196, 121, 10, 0.15)" },
+  XL: { label: "Transformative", color: "#dc2626", bg: "#fee2e2", fill: "rgba(180, 50, 50, 0.12)" },
+};
+
+const ClientSizing = ({ dataDims, systemDims, matrix, note }) => {
+  // Heat intensity: 0 (lightest) to 4 (deepest)
+  const heatColors = [
+    "rgba(15, 23, 42, 0.04)",
+    "rgba(15, 23, 42, 0.09)",
+    "rgba(15, 23, 42, 0.16)",
+    "rgba(15, 23, 42, 0.26)",
+    "rgba(15, 23, 42, 0.40)",
+  ];
+  const heatText = [
+    "#94a3b8", "#64748b", "#475569", "#1e293b", "#fff",
+  ];
+
+  return (
+    <div>
+      <SectionLabel>Scope & investment</SectionLabel>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>
+        Engagement scope is determined by two factors: how complex your data requirements are, and how complex your system is. Both matter — a simple system with safety-critical data needs can require more work than a complex system with low-stakes outputs.
+      </p>
+
+      {/* Two axis overview */}
+      <div style={{ display: "flex", gap: 16, marginBottom: 24 }}>
+        <div style={{ flex: 1, background: "#0f172a", borderRadius: 10, padding: "20px 18px" }}>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>Data Complexity</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How much data work is required for the system to perform well?</div>
+          {dataDims.map((d, i) => (
+            <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
+              <span style={{ color: "#2563eb", fontSize: 10, marginTop: 4, flexShrink: 0 }}>●</span>
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: "#f8fafc", marginBottom: 1 }}>{d.name}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "20px 18px" }}>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>System Complexity</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How architecturally complex is the system itself?</div>
+          {systemDims.map((d, i) => (
+            <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
+              <span style={{ color: "#2563eb", fontSize: 10, marginTop: 4, flexShrink: 0 }}>●</span>
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: "#0f172a", marginBottom: 1 }}>{d.name}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Heat map matrix */}
+      <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 24, marginBottom: 20 }}>
+        <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 20 }}>How they combine</div>
+        <div style={{ display: "grid", gridTemplateColumns: "90px 1fr 1fr 1fr", gap: 0 }}>
+          <div />
+          {["Lower", "Moderate", "Higher"].map(h => (
+            <div key={h} style={{ padding: "10px", textAlign: "center", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 0.5 }}>
+              {h}<br/><span style={{ fontSize: 9, color: "#cbd5e1" }}>system complexity</span>
+            </div>
+          ))}
+          {["Lower", "Moderate", "Higher"].map((row, ri) => (<>
+            <div key={`l-${ri}`} style={{ padding: "10px 8px", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", display: "flex", alignItems: "center", lineHeight: 1.3 }}>
+              {row}<br/><span style={{ fontSize: 9, color: "#cbd5e1" }}>data complexity</span>
+            </div>
+            {[0, 1, 2].map(ci => {
+              const cell = matrix[ri][ci];
+              const tier = TIER_MAP[cell.size];
+              const intensity = ri + ci;
+              return (
+                <div key={`c-${ri}-${ci}`} style={{
+                  padding: "16px 10px",
+                  textAlign: "center",
+                  background: heatColors[intensity],
+                  borderRadius: 6,
+                  margin: 3,
+                  transition: "all 0.2s ease",
+                }}>
+                  <span style={{
+                    fontFamily: "'Instrument Serif', Georgia, serif",
+                    fontSize: 14,
+                    color: heatText[intensity],
+                    fontWeight: 400,
+                  }}>{tier.label}</span>
+                </div>
+              );
+            })}
+          </>))}
+        </div>
+      </div>
+
+      {/* Legend */}
+      <div style={{ display: "flex", gap: 12, marginBottom: 20 }}>
+        {["S", "M", "L", "XL"].map(k => {
+          const t = TIER_MAP[k];
+          return (
+            <div key={k} style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", background: t.fill, borderRadius: 6, border: `1px solid ${t.color}20` }}>
+              <div style={{ width: 10, height: 10, borderRadius: "50%", background: t.color, flexShrink: 0 }} />
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: t.color }}>{t.label}</div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.6, padding: "12px 16px", background: "#f1f5f9", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+        <strong style={{ color: "#475569" }}>Key insight:</strong> A simple system with high data complexity — such as a single agent writing to an EHR in a safety-critical workflow — can require as much or more investment as an architecturally complex system with lower data stakes. The data work scales with what's at risk, not just what's built.
+      </div>
+      {note && <div style={{ marginTop: 16, fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.6, fontStyle: "italic" }}>{note}</div>}
+    </div>
+  );
+};
+
+const DATA_DIMS = [
+  { name: "Interaction Depth", spectrum: "Single-turn → multi-turn → multi-turn with tool use" },
+  { name: "System of Record Impact", spectrum: "Read-only → read-write → read-write in regulated systems" },
+  { name: "Error Tolerance", spectrum: "Low-stakes → high-stakes → safety-critical" },
+  { name: "Workflow Specialization", spectrum: "General → specialized → highly specialized / credentialed" },
+];
+
+const Hero = ({ title, subtitle, breakTitle }) => (
+  <div style={{ marginBottom: 48 }}>
+    <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 3, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>Snorkel AI · Engagement Model</div>
+    <h1 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 42, fontWeight: 400, color: "#0f172a", margin: "0 0 16px", lineHeight: 1.15 }} dangerouslySetInnerHTML={{ __html: breakTitle || title }} />
+    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 17, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: 0 }}>{subtitle}</p>
+  </div>
+);
+
+const InternalHero = ({ badge, title }) => (
+  <div style={{ marginBottom: 40 }}>
+    <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 3, color: "#dc2626", textTransform: "uppercase", marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
+      <span style={{ background: "#dc2626", color: "#fff", fontSize: 9, padding: "2px 6px", borderRadius: 3, letterSpacing: 1 }}>INTERNAL</span>{badge}
+    </div>
+    <h1 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 36, fontWeight: 400, color: "#0f172a", margin: "0 0 12px", lineHeight: 1.2 }}>{title}</h1>
+  </div>
+);
+
+const GateCard = ({ gate, pass, fail, failLabel }) => (
+  <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: 20 }}>
+    <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: "#0f172a", fontWeight: 600, marginBottom: 12 }}>{gate}</div>
+    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+      <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><CheckIcon /><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}><strong style={{ color: "#0f172a" }}>Route here:</strong> {pass}</span></div>
+      <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><XIcon /><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}><strong style={{ color: "#dc2626" }}>{failLabel}:</strong> {fail}</span></div>
+    </div>
+  </div>
+);
+
+const ScopeTier = ({ size, weeks, color, desc, team, acv }) => (
+  <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: 20, position: "relative", overflow: "hidden" }}>
+    <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: color }} />
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+      <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color, textTransform: "uppercase" }}>{size}</div>
+      {acv && <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: "#2563eb" }}>{acv}</div>}
+    </div>
+    <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 22, color: "#0f172a", marginBottom: 10 }}>{weeks}</div>
+    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.6, margin: "0 0 12px" }}>{desc}</p>
+    <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 10 }}>
+      <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Typical Team</div>
+      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>{team}</div>
+    </div>
+  </div>
+);
+
+const ProfileBox = ({ items }) => (<div style={{ background: "#f1f5f9", border: "1px solid #e2e8f0", borderRadius: 8, padding: 24 }}>{items.map((it, i) => (<p key={i} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, margin: i < items.length - 1 ? "0 0 12px" : 0 }}><strong>{it.label}:</strong> {it.text}</p>))}</div>);
+const QBlock = ({ area, questions }) => (<div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px" }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: "#2563eb", textTransform: "uppercase", marginBottom: 10 }}>{area}</div><div style={{ display: "flex", flexDirection: "column", gap: 4 }}>{questions.map((q, j) => (<div key={j} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#cbd5e1" }}>→</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.5 }}>{q}</span></div>))}</div></div>);
+const ConvCard = ({ from, signal, color }) => (<div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${color}`, marginBottom: 12 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color, marginBottom: 6 }}>{from}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{signal}</div></div>);
+const FindingCard = ({ category, color, findings }) => (<div style={{ marginBottom: 20 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1.5, color, textTransform: "uppercase", marginBottom: 10, display: "flex", alignItems: "center", gap: 8 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: color, display: "inline-block" }} />{category}</div><div style={{ display: "flex", flexDirection: "column", gap: 8 }}>{findings.map((f, i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6, padding: "12px 16px" }}><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 3 }}>{f.finding}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>{f.implication}</div></div>))}</div></div>);
+
+const EngagementContinuum = ({ active }) => (
+  <div style={{ background: "#0f172a", borderRadius: 10, padding: 28 }}>
+    <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 2, color: "#2563eb", textTransform: "uppercase", marginBottom: 16 }}>Engagement Continuum</div>
+    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      {[{ name: "Data Production Accelerator", desc: "Client owns spec. We produce data.", id: "dpa" },{ name: "Data-Centric System Diagnostic & Remediation", desc: "Diagnose gaps, refine specs, remediate.", id: "sdr" },{ name: "Data-Centric Custom Agent Build", desc: "Greenfield agent + data infrastructure.", id: "cab" },{ name: "Managed Evaluation Service", desc: "Ongoing evaluation as a service.", id: "mes" },{ name: "Data-Centric Agent Pilot", desc: "Validate approach before full build.", id: "ap" },{ name: "Data-Centric Guardrail Development", desc: "Build safety & boundary layer.", id: "gd" }].map((it, i) => (
+        <div key={i} style={{ flex: "1 1 130px", background: it.id === active ? "#1e293b" : "transparent", border: `1px solid ${it.id === active ? "#2563eb" : "#334155"}`, borderRadius: 8, padding: "12px 10px" }}>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, fontWeight: 600, color: it.id === active ? "#f8fafc" : "#64748b", marginBottom: 3 }}>{it.name}</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 10, color: it.id === active ? "#2563eb" : "#475569", lineHeight: 1.4 }}>{it.desc}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+
+/* ═══════════════════ 1. DATA PRODUCTION ACCELERATOR ═══════════════════ */
+
+const DPA_Client = () => (
+  <div>
+    <Hero title="Data Production Accelerator" subtitle="A fixed-scope sprint to produce production-grade datasets — evaluation data, fine-tuning training data, or RL preference data — built against your specifications by domain experts. Whether the expertise comes from your team, ours, or a blend of both, we provide the methodology, tooling, and calibration to make it production-grade." />
+    <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: 0 }}>You've defined what quality looks like and you know exactly what data you need. You need an expert team to produce it at scale — with the annotation rigor, domain credentialing, and calibration methodology to make it production-grade.</p></div>
+    <div style={{ marginBottom: 48 }}>
+      <SectionLabel>Three modes, one methodology</SectionLabel>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>The methodology is the same — onboard specs, calibrate annotators, produce data at scale with quality controls. What differs is the output schema and what the data is for.</p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        {[{ mode: "Evaluation Data", color: "#0f172a", desc: "Ground truth datasets for measuring system quality. Structured labels, error tags, severity ratings, and justifications — built against your evaluation rubric.", ex: "Error-annotated outputs, pass/fail scoring, pairwise preferences, human-graded responses" },
+          { mode: "Fine-tuning Training Data (SFT)", color: "#2563eb", desc: "Curated input/output pairs for supervised fine-tuning. Built against your quality specifications to ensure the training signal matches what you want the model to learn.", ex: "Gold-standard response pairs, corrected outputs, domain-specific instruction/completion sets, edge case libraries" },
+          { mode: "RL Preference Data", color: "#059669", desc: "Ranked preference pairs and reward signals for reinforcement learning from human feedback. Annotators evaluate and rank model outputs against your quality criteria for RLHF/DPO pipelines.", ex: "Pairwise output rankings, scalar reward annotations, preference rationales, comparative quality assessments" },
+        ].map((it, i) => (
+          <div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "24px 24px 20px", position: "relative", overflow: "hidden" }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: it.color }} />
+            <h3 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#0f172a", margin: "0 0 10px" }}>{it.mode}</h3>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.6, margin: "0 0 12px" }}>{it.desc}</p>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Example outputs</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.5 }}>{it.ex}</div>
+          </div>))}
+      </div>
+    </div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Preconditions</SectionLabel>
+      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        {[{ t: "Defined surface area", d: "You know which outputs to evaluate or train on, bounded to specific workflows or domains." },{ t: "Documented quality specifications", d: "You have an existing rubric, annotation guide, or scoring framework that defines what 'good' looks like." },{ t: "Representative input data available", d: "You can provide the raw inputs and system outputs that will form the corpus." }].map((it, i) => (
+          <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}><CheckIcon /><div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.t}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 560 }}>{it.d}</div></div></div>))}
+      </div>
+    </div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Approach</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <PhaseCard number="1" title="Calibration Sprint" duration="Phase 1" description="We onboard your specification, align the annotation team — whether your internal experts, our annotators, or a combined team — to your rubric, and run a calibration batch. This surfaces ambiguities and establishes inter-annotator agreement baselines." outputs={["Annotator calibration report with agreement metrics","Flagged specification gaps or ambiguities","Refined rubric clarifications"]} />
+      <PhaseCard number="2" title="Production Annotation" duration="Phase 2" description="With calibration complete, we scale across the full corpus. Multi-read annotation with arbitration ensures consistency." outputs={["Complete dataset with structured labels","Per-example scores, annotations, justifications","Arbitrated ground truth for contested examples"]} />
+      <PhaseCard number="3" title="Delivery & Handoff" duration="Phase 3" description="Final dataset, summary analytics, and evaluator logic for automated scoring going forward." outputs={["Production dataset in your preferred format","Quality distribution analysis","Evaluator rubric documentation"]} />
+    </div></div>
+    <DeliverableBox items={["Production-grade dataset (eval, SFT, or RL preference)","Calibrated scoring rubric","Inter-annotator agreement metrics","Evaluator logic for automation","Quality distribution analytics","Annotation guide (refined)"]} />
+    <div>
+      <SectionLabel>Scope & investment</SectionLabel>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>
+        Data production scope is determined by two factors specific to the annotation work itself: how complex each annotation task is, and how much data you need at what level of quality assurance. These are independent — a small corpus with an extremely complex rubric can require as much investment as a large corpus with simple labels.
+      </p>
+
+      <div style={{ display: "flex", gap: 16, marginBottom: 24 }}>
+        <div style={{ flex: 1, background: "#0f172a", borderRadius: 10, padding: "20px 18px" }}>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>Annotation Complexity</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How hard is each individual annotation task?</div>
+          {[
+            { name: "Task Structure", spectrum: "Binary pass/fail → multi-dimension rubric with severity levels → comparative ranking with rationale" },
+            { name: "Domain Credentialing", spectrum: "General annotators → trained specialists → board-certified / licensed professionals" },
+            { name: "Specification Ambiguity", spectrum: "Clean specs, fast calibration → moderate ambiguity → significant calibration needed, multi-round alignment" },
+            { name: "Time Per Example", spectrum: "Minutes per read → 15–30 min per read → 45–60+ min per read" },
+          ].map((d, i) => (
+            <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
+              <span style={{ color: "#2563eb", fontSize: 10, marginTop: 4, flexShrink: 0 }}>●</span>
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: "#f8fafc", marginBottom: 1 }}>{d.name}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "20px 18px" }}>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>Production Scale</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How much data and how rigorous is quality assurance?</div>
+          {[
+            { name: "Corpus Size", spectrum: "50–100 examples → 200–500 → 500–2,000+" },
+            { name: "Read Structure", spectrum: "Single read → double read with adjudication → triple read with arbitration" },
+            { name: "Parallel Workstreams", spectrum: "Single mode, single pool → single mode, multiple pools → multiple modes running in parallel" },
+            { name: "Data Mode", spectrum: "Evaluation data (judgment) → SFT data (generation) → RL preference data (comparative ranking)" },
+          ].map((d, i) => (
+            <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
+              <span style={{ color: "#2563eb", fontSize: 10, marginTop: 4, flexShrink: 0 }}>●</span>
+              <div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: "#0f172a", marginBottom: 1 }}>{d.name}</div>
+                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Heat map matrix */}
+      {(() => {
+        const heatColors = ["rgba(15,23,42,0.04)","rgba(15,23,42,0.09)","rgba(15,23,42,0.16)","rgba(15,23,42,0.26)","rgba(15,23,42,0.40)"];
+        const heatText = ["#94a3b8","#64748b","#475569","#1e293b","#fff"];
+        const labels = [["Targeted","Targeted","Substantial"],["Substantial","Substantial","Comprehensive"],["Comprehensive","Comprehensive","Transformative"]];
+        return (
+          <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 24, marginBottom: 20 }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 20 }}>How they combine</div>
+            <div style={{ display: "grid", gridTemplateColumns: "90px 1fr 1fr 1fr", gap: 0 }}>
+              <div />
+              {["Lower", "Moderate", "Higher"].map(h => (
+                <div key={h} style={{ padding: "10px", textAlign: "center", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8" }}>
+                  {h}<br/><span style={{ fontSize: 9, color: "#cbd5e1" }}>production scale</span>
+                </div>
+              ))}
+              {["Lower", "Moderate", "Higher"].map((row, ri) => (<>
+                <div key={`l-${ri}`} style={{ padding: "10px 8px", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", display: "flex", alignItems: "center", lineHeight: 1.3 }}>
+                  {row}<br/><span style={{ fontSize: 9, color: "#cbd5e1" }}>annotation complexity</span>
+                </div>
+                {[0,1,2].map(ci => (
+                  <div key={`c-${ri}-${ci}`} style={{ padding: "16px 10px", textAlign: "center", background: heatColors[ri+ci], borderRadius: 6, margin: 3 }}>
+                    <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 14, color: heatText[ri+ci] }}>{labels[ri][ci]}</span>
+                  </div>
+                ))}
+              </>))}
+            </div>
+          </div>
+        );
+      })()}
+
+      <div style={{ display: "flex", gap: 12, marginBottom: 20 }}>
+        {[{l:"Targeted",c:"#059669"},{l:"Substantial",c:"#2563eb"},{l:"Comprehensive",c:"#d97706"},{l:"Transformative",c:"#dc2626"}].map((t,i) => (
+          <div key={i} style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", background: `${t.c}10`, borderRadius: 6, border: `1px solid ${t.c}20` }}>
+            <div style={{ width: 10, height: 10, borderRadius: "50%", background: t.c, flexShrink: 0 }} />
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: t.c }}>{t.l}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.6, padding: "12px 16px", background: "#f1f5f9", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+        <strong style={{ color: "#475569" }}>Key insight:</strong> A small corpus with high annotation complexity — such as 100 clinical notes requiring physician annotators spending 60 minutes per read across a 9-category error taxonomy — can require as much or more investment than a large corpus of simple binary labels. The annotation work scales with rubric complexity and credentialing requirements, not just volume.
+      </div>
+      <div style={{ marginTop: 16, fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.6, fontStyle: "italic" }}>First evaluation results available within the first calibration sprint, regardless of engagement size.</div>
+    </div>
+  </div>
+);
+
+const DPA_Internal = () => (
+  <div>
+    <InternalHero badge="Data Production Accelerator — Operating Guide" title="Qualification, Modes & Expansion Signals" />
+    <div style={{ marginBottom: 40 }}><SectionLabel>Hard Gates — All Must Be True</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>If any fail, route to SD&R.</p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <GateCard gate="Spec Maturity" pass="Written annotation guide or rubric with defined error types, severity levels, scoring logic." fail="Quality goals described verbally. No documented rubric." failLabel="Route to SD&R" />
+        <GateCard gate="Scope Boundedness" pass="Specific output type, input chain, and domain. Client can name the surface area." fail="Broad 'evaluate our AI' ask across multiple workflows." failLabel="Route to SD&R" />
+        <GateCard gate="Data Availability" pass="Representative input/output pairs deliverable within Week 1." fail="Data collection is part of the ask." failLabel="Route to SD&R" />
+      </div>
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Mode-Specific Notes</SectionLabel>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {[{ mode: "Evaluation Data", notes: "Most common. Output: per-example labels, error tags, severity scores. Calibration is critical.", color: "#0f172a" },
+          { mode: "SFT Training Data", notes: "Output: input/output pairs. Key risk: client may not have clear specs for ideal outputs — if that stalls, convert to SD&R.", color: "#2563eb" },
+          { mode: "RL Preference Data", notes: "Output: ranked pairs with rationale. Requires annotators who can evaluate comparative quality. Often needs more senior annotators.", color: "#059669" }
+        ].map((it, i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: it.color, marginBottom: 6 }}>{it.mode}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.notes}</div></div>))}
+      </div>
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Ideal Client Profile</SectionLabel><ProfileBox items={[{ label: "Primary", text: "Vertical AI companies with mature product teams needing scaled credentialed annotation. They may supply their own domain experts or need us to source them." },{ label: "Secondary", text: "Enterprise teams with specs but lacking methodology and tooling for annotation at scale. Often have internal SMEs available but need calibration and quality infrastructure." },{ label: "Emerging", text: "ML teams with RLHF/DPO pipelines needing domain-expert preference data. Training infrastructure exists; human judgment workforce does not." }]} /></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Expansion Signals</SectionLabel><FlagList items={["Inter-annotator agreement below thresholds on >2 categories — spec is ambiguous.","Client asks us to define the rubric. That's discovery, not production.","For SFT: can't define ideal outputs. Training data without spec is noise.","For RL: hasn't defined preference dimensions. 'Which is better?' requires better at what."]} /></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Scoping & Staffing</SectionLabel><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>{[{ label: "Duration", value: "3–4 weeks" },{ label: "Snorkel team", value: "1 PM + calibration lead" },{ label: "Domain experts", value: "Client's own, Snorkel-sourced, or blended" },{ label: "First deliverable", value: "Calibration report, Week 1" },{ label: "Min corpus", value: "~100 examples (triple-read)" },{ label: "Credentials", value: "Domain-specific as required" }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "14px 18px" }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>{it.label}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#0f172a", fontWeight: 500 }}>{it.value}</div></div>))}</div></div>
+    <EngagementContinuum active="dpa" />
+  </div>
+);
+
+
+/* ═══════════ 2. DATA-CENTRIC GUARDRAIL DEVELOPMENT ═══════════════════ */
+
+const GD_Client = () => (
+  <div>
+    <Hero breakTitle="Data-Centric<br/>Guardrail Development" title="Data-Centric Guardrail Development" subtitle="Your agent works on its primary task. Now you need to ensure it stays within boundaries — refusing what it shouldn't do, escalating what it can't, and complying with regulatory requirements. We build the specification, evaluation, and enforcement layer that makes your guardrails measurable and testable." />
+    <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><BulletList items={["Your agent handles its core task well, but you can't prove it stays within boundaries under adversarial or edge-case conditions.","You're in a regulated domain and need demonstrable compliance with safety or disclosure requirements.","Current guardrails are prompt-based — untested for bypass, coverage, or consistency.","You need defined escalation paths and evidence they work reliably.","Compliance or legal requires documented evidence of specified, tested, and monitored boundaries."]} /></div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>What we build</SectionLabel>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        <DimCard icon="◊" title="Guardrail Specifications" color="#d97706" subtitle="What the boundaries are." items={["Boundary taxonomy: refuse, escalate, disclose","Severity classification for violations","Edge case definitions","Regulatory requirement mapping"]} />
+        <DimCard icon="▣" title="Guardrail Evaluators" color="#7c3aed" subtitle="How you measure if boundaries hold." items={["Automated boundary enforcement tests","Adversarial test suites for robustness","Human protocols for ambiguous cases","Red-teaming frameworks"]} />
+        <DimCard icon="▤" title="Evaluation Datasets" color="#dc2626" subtitle="The data that proves it works." items={["Boundary-probing test cases (adversarial, edge, benign)","Escalation scenario datasets","Compliance-mapped test suites","Coverage analysis across taxonomy"]} />
+        <DimCard icon="◇" title="Enforcement & Monitoring" color="#0f172a" subtitle="How guardrails are tracked in production." items={["Enforcement architecture recommendations","Production monitoring for violation detection","Incident taxonomy and alerting","Compliance reporting templates"]} />
+      </div>
+    </div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Approach</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <PhaseCard number="1" title="Boundary Discovery & Specification" duration="Phase 1" description="We work with product, domain, and compliance teams to map every boundary — refusals, escalations, disclosures, topic restrictions, regulatory requirements. This produces a testable guardrail spec." outputs={["Guardrail spec with boundary taxonomy","Severity classification for violation types","Regulatory/compliance mapping","Edge case library"]} />
+      <PhaseCard number="2" title="Evaluator & Test Suite Build" duration="Phase 2" description="We build automated evaluators for clear-cut cases, human protocols for ambiguous ones, and adversarial test suites to find boundaries your guardrails miss." outputs={["Automated guardrail evaluator suite","Adversarial and red-team test datasets","Human evaluation protocol","Escalation scenario framework"]} />
+      <PhaseCard number="3" title="Testing, Remediation & Hardening" duration="Phase 3" description="Full evaluation against your live agent. Identify where guardrails fail, remediate through prompt hardening, classifier tuning, or architectural enforcement. Retest until spec is met." outputs={["Guardrail performance report","Remediation deliverables","Hardened configuration with retest results","Compliance evidence package"]} />
+    </div></div>
+    <DeliverableBox items={["Guardrail specification document","Boundary taxonomy with severity classification","Automated evaluator suite","Adversarial & red-team datasets","Human evaluation protocols","Guardrail performance report","Remediation deliverables","Compliance evidence package"]} />
+    <ClientSizing
+      note="Guardrail specification delivered by the midpoint of the engagement in all sizes."
+      dataDims={DATA_DIMS}
+      systemDims={[
+        { name: "Agent architecture", spectrum: "Single agent → multi-agent → multi-agent with shared state" },
+        { name: "Enforcement layers", spectrum: "Prompt-only → prompt + classifier → multi-layer with monitoring" },
+        { name: "Boundary taxonomy size", spectrum: "<15 categories → 15–40 → 40+ with sub-categories" },
+      ]}
+      matrix={[
+        [{ size: "S", timeline: "4–5 wks" }, { size: "S", timeline: "4–5 wks" }, { size: "M", timeline: "5–7 wks" }],
+        [{ size: "M", timeline: "5–7 wks" }, { size: "M", timeline: "6–8 wks" }, { size: "L", timeline: "7–10 wks" }],
+        [{ size: "L", timeline: "7–10 wks" }, { size: "L", timeline: "8–11 wks" }, { size: "XL", timeline: "10–14 wks" }],
+      ]}
+    />
+  </div>
+);
+
+const GD_Internal = () => (
+  <div>
+    <InternalHero badge="Data-Centric Guardrail Development — Operating Guide" title="Qualification, Scoping & Common Findings" />
+    <div style={{ marginBottom: 40 }}><SectionLabel>Qualification — All Three Must Be True</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>If any fail, route to SD&R.</p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <GateCard gate="Core Agent Works" pass="Agent performs well on primary task. Issues are specifically boundary enforcement." fail="Broad quality problems beyond guardrails." failLabel="Route to SD&R" />
+        <GateCard gate="Boundary Requirements Exist" pass="Client can articulate what agent shouldn't do. Compliance/legal has requirements." fail="No sense of what boundaries are needed." failLabel="Route to SD&R" />
+        <GateCard gate="Regulatory or Safety Driver" pass="Concrete external driver: regulatory requirement, compliance audit, safety incident, or enterprise security review." fail="Guardrails are 'nice to have' without external pressure." failLabel="Defer or bundle into SD&R" />
+      </div>
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Ideal Client Profile</SectionLabel><ProfileBox items={[{ label: "Primary", text: "Healthcare, legal, financial AI companies facing regulatory review. Agent works but can't demonstrate boundary enforcement to regulators." },{ label: "Secondary", text: "Enterprise teams deploying customer-facing agents where guardrail failure is brand risk." },{ label: "Tertiary", text: "AI companies preparing for enterprise sales where procurement requires documented safety controls." }]} /></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Common Findings</SectionLabel>
+      <FindingCard category="Specification Gaps" color="#d97706" findings={[{ finding: "Guardrails defined only in system prompt", implication: "No formal spec, no severity classification, no testable criteria. Fails under adversarial input." },{ finding: "No escalation path defined", implication: "Agent refuses unhelpfully or hallucinates when encountering out-of-scope requests. No graceful handoff." },{ finding: "Compliance requirements not mapped to agent behaviors", implication: "Legal has requirements, product has a prompt. Nobody connected the two." }]} />
+      <FindingCard category="Evaluation Gaps" color="#7c3aed" findings={[{ finding: "No adversarial testing", implication: "Tested only with cooperative inputs. First adversarial probe reveals widespread bypass." },{ finding: "Guardrails tested in isolation, not in context", implication: "Single-turn tests only. Multi-turn jailbreaks and context-switching attacks untested." }]} />
+      <FindingCard category="Enforcement Gaps" color="#dc2626" findings={[{ finding: "Single-layer enforcement only", implication: "All guardrails at prompt level. No input filtering, no output classification. Single point of failure." },{ finding: "No production monitoring for violations", implication: "Guardrails might be failing in production and nobody would know." }]} />
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Scope Estimation</SectionLabel><div style={{ display: "flex", gap: 16 }}>
+      <ScopeTier size="Targeted" weeks="5–7 wks" color="#059669" desc="<20 boundary categories, general domain, low error tolerance." team="1 Lead, 1 DS, Red-team annotators" />
+      <ScopeTier size="Substantial" weeks="7–10 wks" color="#2563eb" desc="20–40 categories, regulated domain, compliance evidence needed." team="1 Lead, 1 DS, Domain SMEs, Red-team, Compliance" />
+      <ScopeTier size="Comprehensive" weeks="10–14 wks" color="#d97706" desc="40+ categories, safety-critical workflows, extensive adversarial testing." team="Sr Lead, 1–2 DS, SME panel, Red-team, Compliance, Architect" />
+    </div></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Risks</SectionLabel><FlagList items={["Core agent quality issues surface during guardrail testing. Qualify in pre-sales.","Stakeholder alignment on boundaries takes longer than expected. Build workshop into Phase 1.","Adversarial testing reveals systemic prompt injection vulnerability — architecture problem, not guardrail problem.","Compliance evidence scope expands mid-engagement. Scope explicitly in SOW."]} /></div>
+    <EngagementContinuum active="gd" />
+  </div>
+);
+
+
+/* ═══════════ 3. DATA-CENTRIC SYSTEM DIAGNOSTIC & REMEDIATION ═════════ */
+
+const SDR_Client = () => (
+  <div>
+    <Hero breakTitle="Data-Centric System<br/>Diagnostic &amp; Remediation" title="Data-Centric System Diagnostic & Remediation" subtitle="Your AI system is built. It's not performing where it needs to be — or you can't prove that it is. We diagnose the data, evaluation, and specification gaps holding it back, then build the infrastructure to close them." />
+    <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><BulletList items={["Your system is underperforming but you're unsure whether the problem is the model, the data, the specs, or the architecture.","The business problem your agent solves — or its scope and boundaries — may not be crisply defined.","You lack systematic evaluation infrastructure.","You have evaluation results but no clear path from diagnosis to improvement.","Your specifications are incomplete, undocumented, or produce inconsistent judgments.","You suspect architecture (single agent, model selection, RAG pipeline) is limiting quality."]} /></div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>What we assess</SectionLabel>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: "0 0 24px" }}>Before evaluating any technical dimension, we validate the foundational question: is the business problem clearly defined?</p>
+      <div style={{ background: "#0f172a", borderRadius: 10, padding: "24px 24px 20px", marginBottom: 24, position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#2563eb" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}><span style={{ fontSize: 20 }}>◉</span><h3 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#f8fafc", margin: 0 }}>Business Problem & Agent Scope</h3></div>
+        <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 10 }}>Foundational — assessed first</div>
+        {["Business problem clarity and measurable success criteria","Agent scope and boundaries: what it does and where it stops","Stakeholder alignment across product, engineering, domain, compliance","User interaction model and boundary enforcement"].map((it,i) => (<div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 6 }}><span style={{ color: "#2563eb", fontSize: 12, marginTop: 3, flexShrink: 0 }}>●</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#cbd5e1", lineHeight: 1.55 }}>{it}</span></div>))}
+      </div>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#94a3b8", margin: "0 0 24px", fontStyle: "italic" }}>With the business problem validated, we assess six technical dimensions.</p>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        <DimCard icon="◇" title="System Architecture" color="#0f172a" subtitle="Is the system designed to succeed?" items={["Single-agent vs. multi-agent design","Orchestration and routing quality","Model selection vs. task requirements"]} />
+        <DimCard icon="◈" title="Model & Infrastructure" color="#2563eb" subtitle="Constraints limiting improvement?" items={["Hosted LLM dependency vs. open-weight","Prompt engineering ceiling","Fine-tuning readiness"]} />
+        <DimCard icon="◆" title="Retrieval & Knowledge" color="#059669" subtitle="Right information available?" items={["RAG pipeline quality and chunking","Knowledge base coverage and freshness","Reranking and context management"]} />
+        <DimCard icon="◊" title="Specification Maturity" color="#d97706" subtitle="Is 'good' clearly defined?" items={["Documentation completeness","Edge case coverage","Alignment between intent and criteria"]} />
+        <DimCard icon="▣" title="Evaluation Infrastructure" color="#7c3aed" subtitle="Can you measure what matters?" items={["Coverage across failure modes","Evaluator design and alignment","Ground truth quality and volume"]} />
+        <DimCard icon="▤" title="Data & Feedback Loops" color="#dc2626" subtitle="Is the system learning?" items={["Training data quality and provenance","Feedback collection","Data flywheel maturity"]} />
+      </div>
+    </div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Remediation workstreams</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: "0 0 20px" }}>Based on findings, remediation may include any combination. You only pay for what your system needs.</p>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+        {[{ n: "Specification Development", d: "Quality criteria, error taxonomies, rubrics" },{ n: "Evaluator Build", d: "Automated, human, or hybrid evaluators" },{ n: "Evaluation Data Production", d: "Ground truth datasets" },{ n: "RAG Pipeline Optimization", d: "Chunking, embeddings, retrieval quality" },{ n: "Prompt Engineering", d: "Systematic prompt refinement" },{ n: "Model Selection Analysis", d: "Benchmarking against your criteria" },{ n: "Training Data Curation", d: "SFT and RL preference data" },{ n: "Feedback Loop Design", d: "Production signal collection" },{ n: "Architecture Recommendations", d: "Agent topology and orchestration guidance" }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "12px 14px" }}><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.n}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.4 }}>{it.d}</div></div>))}
+      </div>
+    </div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Approach</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <PhaseCard number="1" title="Business Problem Validation & System Diagnostic" duration="Phase 1" description="Validate business problem, agent scope, and boundaries. Then structured technical assessment across all relevant dimensions." outputs={["Business problem & agent scope documentation","System diagnostic report","Gap-to-impact mapping","Remediation roadmap"]} />
+      <PhaseCard number="2" title="Specification & Evaluator Build" duration="Phase 2" description="Close specification gaps. Build evaluators that encode specifications into repeatable measurement." outputs={["Production-grade specifications","Evaluator suite (automated + human)","Calibrated annotation guides","Inter-rater reliability benchmarks"]} />
+      <PhaseCard number="3" title="Evaluation Dataset & Remediation" duration="Phase 3" description="Produce evaluation datasets, run against system, deliver remediation — training data, prompt refinements, RAG adjustments, or architecture recommendations." outputs={["Evaluation dataset with ground truth","Performance baseline","Remediation deliverables","Improvement measurement"]} />
+    </div></div>
+    <DeliverableBox items={["Business problem & agent scope documentation","System diagnostic report","Prioritized remediation roadmap","Production specifications","Evaluator suite (automated + human)","Evaluation datasets","Performance baseline & metrics","Remediation deliverables"]} />
+    <ClientSizing
+      note="Business problem validation and diagnostic report delivered within the first third of the engagement."
+      dataDims={DATA_DIMS}
+      systemDims={[
+        { name: "Agent topology", spectrum: "Single agent → multi-agent → multi-system orchestration" },
+        { name: "Model constraints", spectrum: "Open-weight with fine-tuning → hosted API → hosted with no modification path" },
+        { name: "Retrieval complexity", spectrum: "No RAG → single-source RAG → multi-source with complex ranking" },
+      ]}
+      matrix={[
+        [{ size: "S", timeline: "5–7 wks" }, { size: "M", timeline: "7–9 wks" }, { size: "M", timeline: "8–10 wks" }],
+        [{ size: "M", timeline: "7–9 wks" }, { size: "L", timeline: "9–12 wks" }, { size: "L", timeline: "10–13 wks" }],
+        [{ size: "L", timeline: "10–13 wks" }, { size: "XL", timeline: "13–16 wks" }, { size: "XL", timeline: "14–16+ wks" }],
+      ]}
+    />
+  </div>
+);
+
+const SDR_Internal = () => (
+  <div>
+    <InternalHero badge="Data-Centric System Diagnostic & Remediation — Operating Guide" title="Scoping, Qualification & Common Findings" />
+    <div style={{ marginBottom: 40 }}><SectionLabel>When to Route Here</SectionLabel>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>Default for any deployed system that doesn't qualify for DPA. Route proactively when:</p>
+      {["Can't articulate what agent should do or where its boundaries are.","Can describe problems but can't isolate root causes.","No written specs or rubrics. Quality is tribal knowledge.","Suspects architectural issues — hosted LLM ceiling, single agent doing multi-agent work.","Has eval results they don't trust or can't act on.","RAG pipeline is suspected bottleneck but retrieval quality isn't instrumented."].map((it,i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 10 }}><WarnIcon /><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Common Findings</SectionLabel>
+      <FindingCard category="Business Problem & Agent Scope" color="#2563eb" findings={[{ finding: "No documented agent scope", implication: "Nobody has written what agent should/shouldn't do. Every quality issue traces here." },{ finding: "Problem at wrong altitude", implication: "'AI assistant for customer service' without task decomposition. Does many things poorly." },{ finding: "Stakeholder misalignment on purpose", implication: "Product wants resolution, domain wants accuracy, compliance wants safety. Conflicting objectives." }]} />
+      <FindingCard category="Architecture" color="#0f172a" findings={[{ finding: "Monolithic single agent, multi-domain tasks", implication: "Can't specialize. Needs decomposition." },{ finding: "Wrong model class", implication: "Frontier models for simple tasks, or small models for complex reasoning." }]} />
+      <FindingCard category="Model & RAG" color="#2563eb" findings={[{ finding: "Hosted LLM, no fine-tuning path", implication: "Hit prompt ceiling. Can't improve without fine-tuning or migration." },{ finding: "RAG with no retrieval measurement", implication: "Debugging generation when problem is retrieval." },{ finding: "Naive chunking", implication: "Splitting by character count, breaking semantic units. Quick win." }]} />
+      <FindingCard category="Specification & Evaluation" color="#d97706" findings={[{ finding: "No written specs", implication: "Most common. Quality lives in 2–3 heads and they disagree." },{ finding: "No systematic evaluation", implication: "Spot-checking, complaints, vibes. Can't quantify quality." },{ finding: "Eval doesn't connect to remediation", implication: "Diagnosis without treatment." }]} />
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Pre-Sales Questions</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      <QBlock area="Business Problem" questions={["What is the agent solving? What business outcome?","What's in scope vs. out of scope?","Do stakeholders agree? Have they been in the same room?"]} />
+      <QBlock area="Architecture & Model" questions={["How many models/agents? Hosted or self-hosted?","What does the prompt look like? (Length is a signal.)","Have you tried fine-tuning?"]} />
+      <QBlock area="Specs & Eval" questions={["Written quality specs? Can we see them?","What evaluation exists today?","When you find issues, what's the fix path?"]} />
+    </div></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Scope Estimation</SectionLabel><div style={{ display: "flex", gap: 16 }}>
+      <ScopeTier size="Targeted" weeks="5–7 wks" color="#059669" desc="Business problem clear, single agent, low-stakes workflows, 1–2 dimensions deep." team="1 Lead, 1 DS, Annotation team" />
+      <ScopeTier size="Substantial" weeks="7–10 wks" color="#2563eb" desc="Business problem needs validation, multi-turn with tool use, moderate error stakes." team="1 Lead, 1–2 DS, SMEs, Annotation" />
+      <ScopeTier size="Comprehensive" weeks="10–14 wks" color="#d97706" desc="Read-write to systems of record, safety-critical, credentialed domain, stakeholder alignment." team="1 Lead, 2 DS, SME panel, Annotation, Architect" />
+      <ScopeTier size="Transformative" weeks="14–16+ wks" color="#dc2626" desc="Multiple interconnected systems, read-write regulated systems, all dimensions, model migration likely." team="Sr Lead, 2–3 DS, SME panel, Annotation, Architect" />
+    </div></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Risks</SectionLabel><FlagList items={["Business problem unravels in Phase 1. Probe hard in pre-sales.","Scope creep from diagnostic. Price Phase 1 standalone with re-scoping checkpoint.","Client expects silver bullet. Set expectations for multi-track remediation.","Data access delays add 2–4 weeks in enterprise."]} /></div>
+    <EngagementContinuum active="sdr" />
+  </div>
+);
+
+
+/* ═══════════ 4. DATA-CENTRIC CUSTOM AGENT BUILD ══════════════════════ */
+
+const CAB_Client = () => (
+  <div>
+    <Hero title="Data-Centric Custom Agent Build" subtitle="We design and build your AI agent from the ground up — architecture, model selection, data pipelines, evaluation framework, and specifications — so the system launches with quality infrastructure baked in from day one." />
+    <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><BulletList items={["You have a defined use case but no existing AI system.","A diagnostic revealed your current architecture can't achieve quality targets — it needs rebuilding.","You want evaluation and data infrastructure designed in from the start.","Your domain is complex enough that data and evaluation are as critical as agent logic."]} /></div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Our design principles</SectionLabel>
+      {[{ n: "1", t: "Evaluation before architecture", d: "Define 'good' and how to measure it before writing agent code." },{ n: "2", t: "Data infrastructure is the product", d: "Retrieval, training data, feedback loops, and eval datasets are first-class components." },{ n: "3", t: "Architecture follows task complexity", d: "Match architecture to actual decomposition required — validated empirically." },{ n: "4", t: "Built to improve, not just to ship", d: "Production signals feed evaluation, evaluation informs data curation, data improves the model." }].map((p,i) => (
+        <div key={i} style={{ display: "flex", gap: 16, alignItems: "flex-start", marginBottom: 20 }}>
+          <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "'IBM Plex Mono', monospace", fontSize: 14, color: "#f8fafc", fontWeight: 600 }}>{p.n}</div>
+          <div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{p.t}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 580 }}>{p.d}</div></div>
+        </div>))}
+    </div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>What we build</SectionLabel><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+      <DimCard icon="◇" title="Agent Architecture" color="#0f172a" subtitle="The core system." items={["Single or multi-agent with orchestration","Model selection (hosted, open-weight, hybrid)","Prompt engineering and structured outputs","Routing, state management, error handling"]} />
+      <DimCard icon="◆" title="Retrieval & Knowledge" color="#059669" subtitle="The knowledge layer." items={["RAG with domain-aware chunking","Knowledge base architecture","Retrieval quality measurement","Multi-source retrieval"]} />
+      <DimCard icon="◊" title="Specs & Evaluators" color="#d97706" subtitle="The quality framework." items={["Quality specs with error taxonomies","Evaluator suite (automated + human + hybrid)","Evaluation datasets with ground truth","Calibration processes"]} />
+      <DimCard icon="▣" title="Data & Feedback" color="#7c3aed" subtitle="The improvement engine." items={["Training data curation (SFT + RL preference)","Production feedback collection","Fine-tuning pipelines","Data flywheel design"]} />
+    </div></div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Approach</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <PhaseCard number="1" title="Discovery & Specification" duration="Phase 1" description="Immerse in the use case. Define quality specifications and evaluation criteria before any architecture decisions." outputs={["Use case analysis","Quality specifications","Evaluation criteria and initial evaluators","Baseline evaluation dataset"]} />
+      <PhaseCard number="2" title="Architecture & Pipeline Design" duration="Phase 2" description="Design agent topology, model selection, retrieval strategy. Every decision validated against Phase 1 evaluation framework." outputs={["System architecture document","Model selection analysis","RAG pipeline design","Prototype validation results"]} />
+      <PhaseCard number="3" title="Agent Build & Data Pipeline" duration="Phase 3" description="Core build. Agent, retrieval, orchestration, and data infrastructure in parallel. Continuous evaluation throughout." outputs={["Production agent","RAG pipeline","Training data pipeline (SFT + RL)","Feedback collection infrastructure"]} />
+      <PhaseCard number="4" title="Evaluation, Optimization & Hardening" duration="Phase 4" description="Full evaluation sweep. Remediate through prompt refinement, fine-tuning, retrieval tuning, or architectural adjustment." outputs={["Complete evaluation results","Remediation report","Fine-tuning results (if applicable)","System hardening documentation"]} />
+      <PhaseCard number="5" title="Deployment & Handoff" duration="Phase 5" description="Production deployment, validation against baselines, complete handoff with documentation and knowledge transfer." outputs={["Production deployment with monitoring","System documentation","Evaluation playbook","Data flywheel runbook","Knowledge transfer sessions"]} />
+    </div></div>
+    <DeliverableBox items={["Production AI agent","System architecture docs","Quality specs & taxonomies","Evaluator suite","Evaluation datasets","RAG pipeline & knowledge infra","Training data pipeline (SFT + RL)","Feedback system","Fine-tuning framework","Data flywheel runbook","Deployment & monitoring","Knowledge transfer"]} />
+    <ClientSizing
+      note="Specifications and evaluation framework delivered in the first phase. Working prototype by the midpoint."
+      dataDims={DATA_DIMS}
+      systemDims={[
+        { name: "Agent topology", spectrum: "Single agent → multi-agent → multi-agent with complex orchestration" },
+        { name: "Model training", spectrum: "Prompt only → SFT fine-tuning → SFT + RL alignment" },
+        { name: "Integration depth", spectrum: "Standalone API → moderate integration → deep enterprise embedding" },
+      ]}
+      matrix={[
+        [{ size: "S", timeline: "8–10 wks" }, { size: "M", timeline: "10–13 wks" }, { size: "M", timeline: "12–15 wks" }],
+        [{ size: "M", timeline: "12–15 wks" }, { size: "L", timeline: "16–20 wks" }, { size: "L", timeline: "18–22 wks" }],
+        [{ size: "L", timeline: "16–20 wks" }, { size: "XL", timeline: "20–24 wks" }, { size: "XL", timeline: "22–26+ wks" }],
+      ]}
+    />
+  </div>
+);
+
+const CAB_Internal = () => (
+  <div>
+    <InternalHero badge="Data-Centric Custom Agent Build — Operating Guide" title="Architecture Patterns, Decision Points & Delivery" />
+    <div style={{ marginBottom: 40 }}><SectionLabel>Entry Paths</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {[{ path: "Greenfield", color: "#0f172a", desc: "Use case, no system. Buying design + build.", signal: "RFP says 'build AI for X.'" },{ path: "SD&R Conversion", color: "#d97706", desc: "Diagnostic says rebuild. Phase 1 becomes design input.", signal: "SD&R report recommends rebuild." },{ path: "Competitive Displacement", color: "#dc2626", desc: "Another vendor's system failed. Risk: expectations anchored to old timeline.", signal: "Frustration with existing system." }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: it.color, marginBottom: 6 }}>{it.path}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 6 }}>{it.desc}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8" }}><strong style={{ color: "#94a3b8" }}>Signal:</strong> {it.signal}</div></div>))}
+    </div></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Architecture Patterns</SectionLabel>
+      {[{ p: "Single Agent + RAG", w: "Single-domain Q&A, summarization.", c: "Standard", t: "10–12 wks", team: "1 Lead, 1 DS, Annotation", color: "#059669" },
+        { p: "Multi-Agent Orchestration", w: "Complex workflows with routing and specialization.", c: "Complex", t: "14–18 wks", team: "1 Lead, 1–2 DS, Architect, SMEs, Annotation", color: "#d97706" },
+        { p: "RAG + Fine-tuned Model", w: "Prompting alone can't hit targets. SFT and RL preference data as core workstreams.", c: "Complex", t: "14–18 wks", team: "1 Lead, 1–2 DS (ML), SMEs, Annotation", color: "#d97706" },
+        { p: "Full Enterprise Stack", w: "Multi-agent + fine-tuning + complex retrieval + RL alignment + compliance.", c: "Enterprise", t: "16–24 wks", team: "Sr Lead, 2–3 DS, Architect, SMEs, Annotation, DevOps", color: "#dc2626" },
+      ].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 24, marginBottom: 16, position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: it.color }} />
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
+          <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, color: "#0f172a" }}>{it.p}</div>
+          <div style={{ display: "flex", gap: 8 }}><span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: it.color, background: `${it.color}15`, padding: "3px 8px", borderRadius: 4 }}>{it.c}</span><span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", background: "#f8fafc", padding: "3px 8px", borderRadius: 4 }}>{it.t}</span></div>
+        </div>
+        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 8 }}>{it.w}</div>
+        <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 8, fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8" }}>{it.team}</div>
+      </div>))}
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Critical Decision Points</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {[{ when: "Wk 3", d: "Spec sign-off gate", desc: "Must approve specs before architecture. Common stall: alignment.", color: "#0f172a" },{ when: "Wk 4", d: "Model selection lock", desc: "Changing after cascades through prompt, eval, cost.", color: "#2563eb" },{ when: "Wk 5", d: "Build vs. fine-tune (SFT/RL)", desc: "Adds 3–5 weeks and training data workstream.", color: "#d97706" },{ when: "Wk 7", d: "Architecture validation", desc: "First full eval. Last point for architectural changes.", color: "#dc2626" },{ when: "Wk 13", d: "Production readiness gate", desc: "Must pass Phase 1 thresholds. Don't deploy below the bar.", color: "#7c3aed" }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}>
+        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: it.color }}>{it.d}</div><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8" }}>{it.when}</div></div>
+        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.desc}</div></div>))}
+    </div></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Scope Estimation</SectionLabel><div style={{ display: "flex", gap: 16 }}>
+      <ScopeTier size="Targeted" weeks="8–12 wks" color="#059669" desc="Single agent + RAG, single-turn, read-only, low-stakes, general domain." team="1 Lead, 1 DS, Annotation" acv="$$" />
+      <ScopeTier size="Substantial" weeks="12–16 wks" color="#2563eb" desc="Single agent + fine-tuning, multi-turn, moderate error stakes, specialized domain." team="1 Lead, 1–2 DS, Architect, SMEs" acv="$$$" />
+      <ScopeTier size="Comprehensive" weeks="16–22 wks" color="#d97706" desc="Multi-agent + SFT/RL, read-write systems, safety-critical, regulated domain." team="Sr Lead, 2 DS, Architect, SMEs, Annotation" acv="$$$$" />
+      <ScopeTier size="Transformative" weeks="22–26+ wks" color="#dc2626" desc="Multi-agent + multiple models + RL + read-write regulated systems + compliance infrastructure." team="Sr Lead, 2–3 DS, Architect, SME panel, Annotation, DevOps" acv="$$$$$" />
+    </div></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Conversion Patterns</SectionLabel>
+      <ConvCard from="Agent Build → Recurring DPA" signal="System in production, needs ongoing eval or training data. Specs locked, evaluators built." color="#059669" />
+      <ConvCard from="Agent Build → Adjacent Agent Build" signal="Success creates demand for second agent on adjacent workflow." color="#0f172a" />
+      <ConvCard from="Agent Build → SD&R on Legacy System" signal="New agent is the quality reference. Client wants same standards on existing systems." color="#d97706" />
+      <ConvCard from="Agent Build → Managed Evaluation Service" signal="Client wants ongoing eval cycles, not an internal eval team." color="#7c3aed" />
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Risks</SectionLabel><FlagList items={["Scope creep from undiscovered complexity. Price Phase 1 standalone.","Requirements shift mid-build. Lock specs at Phase 1 gate.","Fine-tuning (SFT + RL) timelines underestimated. Scope as conditional phases.","Client team not ready for handoff. Embed in Phase 3–4.","Data access delays. Start procurement parallel with Phase 1."]} /></div>
+    <EngagementContinuum active="cab" />
+  </div>
+);
+
+
+/* ═══════════════════ 5. MANAGED EVALUATION SERVICE ═══════════════════ */
+
+const MES_Client = () => (
+  <div>
+    <Hero title="Managed Evaluation Service" subtitle="Your evaluation infrastructure is built. Your specifications are defined. Now you need someone to run it — consistently, at scale, on a cadence that matches how fast your system evolves. We operate your evaluation program as an ongoing service." />
+    <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><BulletList items={["Your agent is in production and evolving — each change needs evaluation before and after deployment.","You have specs and evaluators but lack the ongoing annotator workforce to run them consistently.","You need evaluation cadence matching your release cycle — weekly, monthly, or quarterly.","Your compliance team requires ongoing evidence of performance and safety standards.","You'd rather invest engineering in building than in operating evaluation."]} /></div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>What the service includes</SectionLabel>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        {[{ t: "Recurring Evaluation Cycles", d: "Scheduled runs against your specs — new production samples, updated test suites, regression testing." },{ t: "Annotator Calibration & Management", d: "We maintain a calibrated, domain-credentialed evaluation team — your internal experts, our annotators, or a blended model. Ongoing calibration ensures consistency as specifications evolve." },{ t: "Specification Maintenance", d: "Update criteria, taxonomies, and frameworks as your agent evolves." },{ t: "Evaluator Maintenance", d: "Maintain, recalibrate, and extend your evaluator suite." },{ t: "Guardrail Re-testing", d: "Periodic adversarial testing with new attack vectors." },{ t: "Reporting & Trend Analysis", d: "Per-cycle reports, regression detection, improvement tracking, quality dashboards." }].map((it,i) => (
+          <div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "20px 20px 16px", position: "relative", overflow: "hidden" }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#0f172a" }} />
+            <h3 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", margin: "0 0 8px" }}>{it.t}</h3>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#64748b", lineHeight: 1.55, margin: 0 }}>{it.d}</p>
+          </div>))}
+      </div>
+    </div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Service cadence options</SectionLabel>
+      <div style={{ display: "flex", gap: 16 }}>
+        {[{ c: "Weekly", f: "High-velocity teams shipping weekly.", inc: "Weekly eval, weekly report, ongoing annotator team, monthly spec review" },{ c: "Monthly", f: "Most common. Monthly releases with pre/post-deployment eval.", inc: "Monthly eval cycle, trend report, annotator retainer, quarterly spec review" },{ c: "Quarterly", f: "Stable systems. Compliance-driven audit cycles.", inc: "Quarterly sweep, comprehensive report, calibration refresh, annual spec review" }].map((it,i) => (
+          <div key={i} style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: 20 }}>
+            <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 22, color: "#0f172a", marginBottom: 8 }}>{it.c}</div>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#64748b", lineHeight: 1.6, margin: "0 0 12px" }}>{it.f}</p>
+            <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 10 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Includes</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>{it.inc}</div></div>
+          </div>))}
+      </div>
+    </div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Preconditions</SectionLabel>
+      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        {[{ t: "Evaluation infrastructure exists", d: "Specifications, evaluators, and quality bar — from a prior engagement or internal effort." },{ t: "System is in production", d: "Agent is deployed and generating outputs that need ongoing evaluation." },{ t: "Change velocity warrants recurring evaluation", d: "System evolves frequently enough that point-in-time evaluation becomes stale." }].map((it,i) => (<div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}><CheckIcon /><div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.t}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 560 }}>{it.d}</div></div></div>))}
+      </div>
+    </div>
+    <DeliverableBox items={["Recurring evaluation datasets","Per-cycle performance reports","Trend analysis & regression detection","Calibrated evaluation team (your experts, ours, or blended)","Specification maintenance","Evaluator suite maintenance","Guardrail re-testing","Quality dashboards"]} />
+    <ClientSizing
+      note="Onboarding takes 1–2 weeks regardless of size. First evaluation cycle runs within the first month."
+      dataDims={DATA_DIMS}
+      systemDims={[
+        { name: "Evaluation infrastructure breadth", spectrum: "Single dimension → multi-dimension → full-stack with guardrails" },
+        { name: "System change velocity", spectrum: "Quarterly releases → monthly → weekly / continuous" },
+        { name: "Number of systems", spectrum: "One agent → 2–3 agents → enterprise portfolio" },
+      ]}
+      matrix={[
+        [{ size: "S", timeline: "Quarterly" }, { size: "S", timeline: "Monthly" }, { size: "M", timeline: "Monthly" }],
+        [{ size: "M", timeline: "Monthly" }, { size: "M", timeline: "Monthly+" }, { size: "L", timeline: "Monthly+" }],
+        [{ size: "L", timeline: "Monthly+" }, { size: "XL", timeline: "Weekly" }, { size: "XL", timeline: "Weekly" }],
+      ]}
+    />
+  </div>
+);
+
+const MES_Internal = () => (
+  <div>
+    <InternalHero badge="Managed Evaluation Service — Operating Guide" title="Qualification, Commercial Model & Operations" />
+    <div style={{ marginBottom: 40 }}><SectionLabel>Entry Requirements</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>This is a service, not a project. Client must have evaluation infrastructure.</p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <GateCard gate="Eval Infrastructure Exists" pass="Documented specs, evaluators, quality bar. We can onboard." fail="No specs, no evaluators. Need SD&R or DPA first." failLabel="Route to SD&R/DPA" />
+        <GateCard gate="Recurring Need" pass="System changes frequently. Clear release or compliance cadence." fail="Stable system, infrequent updates. One-time DPA is better." failLabel="Route to DPA" />
+        <GateCard gate="Operational Budget" pass="Approved recurring budget. Champion understands service contract." fail="Only project budget. Will lose funding after first cycle." failLabel="Start with DPA, convert later" />
+      </div>
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Primary Entry Path</SectionLabel><ProfileBox items={[{ label: "Conversion (~80%)", text: "From completed DPA, SD&R, or Custom Agent Build. We built the infrastructure; now they want us to operate it." },{ label: "Net-new (rare)", text: "Built eval internally, wants to outsource operations. Higher onboarding cost." }]} /></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Commercial Model</SectionLabel>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {[{ n: "Recurring revenue", d: "Monthly or quarterly retainer. Annual contracts with auto-renewal." },{ n: "Scope-based tiers", d: "Price by volume, credential requirements, cadence, and evaluation dimensions." },{ n: "Spec maintenance included", d: "Minor updates in retainer. Major rewrites scoped as change orders." },{ n: "Dedicated annotator team", d: "Named, calibrated team — client's own experts, our annotators, or a blended model. Key differentiator is consistency across cycles from reviewers who understand the domain." }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "14px 18px" }}><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 3 }}>{it.n}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>{it.d}</div></div>))}
+      </div>
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Conversion Patterns</SectionLabel>
+      <ConvCard from="MES → SD&R" signal="Eval cycles surface systemic degradation. Client needs full diagnostic and remediation." color="#d97706" />
+      <ConvCard from="MES → Guardrail Development" signal="Eval reveals guardrail drift or new boundary requirements." color="#d97706" />
+      <ConvCard from="MES → Expanded MES" signal="Client ships second agent or expands into new domains. Contract expands." color="#059669" />
+    </div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Service Risks</SectionLabel><FlagList items={["Annotator churn. Mitigate with bench annotators in periodic calibration.","Spec drift. Build spec review into every cycle.","Client disengages. Institute quarterly business reviews.","Volume unpredictability. Build surge capacity into pricing.","Quality regression without remediation path. Pre-agree on SD&R fast-track."]} /></div>
+    <EngagementContinuum active="mes" />
+  </div>
+);
+
+
+/* ═══════════════ 6. DATA-CENTRIC AGENT PILOT ═════════════════════════ */
+
+const AP_Client = () => (
+  <div>
+    <Hero title="Data-Centric Agent Pilot" subtitle="Before committing to a full production build, validate the approach. We define what quality looks like for your use case, build the evaluation framework to measure it, design the architecture, and deliver a working prototype — evaluated against real specifications, not a demo. You walk away knowing whether the system can meet your quality bar and exactly what it takes to get there." />
+
+    <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><BulletList items={[
+      "You have a high-value use case but need to validate feasibility before committing to a full production build.",
+      "Your organization requires evidence — not a demo — before approving the investment for a production system.",
+      "You want to de-risk model selection, architecture decisions, and specification completeness before building at scale.",
+      "You're evaluating whether to build internally, use Snorkel, or use another vendor — and need a structured comparison framework.",
+      "You've seen AI demos that looked promising in a meeting but failed in production. You want the opposite: honest measurement of where the system actually stands.",
+    ]} /></div>
+
+    <div style={{ marginBottom: 48 }}>
+      <SectionLabel>What makes this different from a POC</SectionLabel>
+      <div style={{ display: "flex", gap: 16 }}>
+        <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "20px 18px" }}>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#94a3b8", textTransform: "uppercase", marginBottom: 10 }}>Traditional POC</div>
+          {["Build a throwaway demo on a narrow slice", "Success = 'it looked good in the meeting'", "No evaluation framework — quality is subjective", "Specs aren't written — nobody defined 'good'", "Nothing carries forward to production", "If it fails, you don't know why"].map((it, i) => (
+            <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 6 }}>
+              <XIcon />
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5 }}>{it}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ flex: 1, background: "#0f172a", borderRadius: 10, padding: "20px 18px" }}>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 10 }}>Data-Centric Agent Pilot</div>
+          {["Build specifications and evaluation before the prototype", "Success = quantified performance against your quality bar", "Evaluation framework measures what matters to your business", "Specs define 'good' — agreed upon by stakeholders before building", "Specs, evaluators, datasets, and architecture all carry forward 100%", "If it falls short, the evaluation tells you exactly where and why"].map((it, i) => (
+            <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 6 }}>
+              <CheckIcon />
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{it}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div style={{ marginBottom: 48 }}><SectionLabel>What we deliver</SectionLabel>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        <DimCard icon="◊" title="Quality Specifications" color="#d97706" subtitle="What 'good' looks like — documented and agreed."
+          items={["Error taxonomies and severity frameworks", "Evaluation criteria for each output dimension", "Edge case definitions and boundary handling", "Stakeholder-aligned quality bar"]} />
+        <DimCard icon="▣" title="Evaluation Framework" color="#7c3aed" subtitle="How you measure quality — built to last."
+          items={["Evaluator suite (automated + human protocols)", "Baseline evaluation dataset with ground truth", "Inter-annotator agreement benchmarks", "Scoring rubrics for ongoing use"]} />
+        <DimCard icon="◇" title="Validated Architecture" color="#0f172a" subtitle="System design proven against real evaluation."
+          items={["Architecture design with component specifications", "Model selection analysis with benchmark results", "RAG pipeline design (if applicable)", "Every design decision traced to evaluation evidence"]} />
+        <DimCard icon="◆" title="Evaluated Prototype" color="#059669" subtitle="Working system with honest quality measurement."
+          items={["Functional prototype on representative scope", "Evaluation results against the quality specifications", "Gap analysis: where the prototype stands vs. production bar", "Remediation roadmap: exactly what the production build requires"]} />
+      </div>
+    </div>
+
+    <div style={{ marginBottom: 48 }}><SectionLabel>Approach</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <PhaseCard number="1" title="Discovery & Specification" duration="Phase 1"
+        description="We immerse in your use case, define quality specifications with stakeholder alignment, and build the evaluation framework. This is the most important phase — it determines what the prototype will be measured against and what the production build would execute toward."
+        outputs={["Use case analysis and requirements", "Quality specifications with error taxonomies", "Evaluation criteria and evaluator design", "Baseline evaluation dataset"]} />
+      <PhaseCard number="2" title="Architecture Design & Validation" duration="Phase 2"
+        description="We design the system architecture — agent topology, model selection, retrieval strategy — and validate each decision against the evaluation framework from Phase 1. High-risk components are prototyped and tested before the full prototype build."
+        outputs={["System architecture document", "Model selection analysis with benchmarks", "Component-level validation results", "Architecture decisions traced to evaluation evidence"]} />
+      <PhaseCard number="3" title="Prototype Build & Evaluation" duration="Phase 3"
+        description="We build a working prototype scoped to a representative subset of the full use case, then run the complete evaluation suite against it. The results tell you exactly where the system stands relative to your quality bar — and what the production build needs to close the gap."
+        outputs={["Working prototype on representative scope", "Complete evaluation results against specifications", "Gap analysis with per-dimension scoring", "Production build roadmap with scope, timeline, and risk assessment"]} />
+    </div></div>
+
+    {/* Conversion */}
+    <div style={{ marginBottom: 48 }}>
+      <SectionLabel>What happens after the pilot</SectionLabel>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {[
+          { outcome: "Prototype meets the quality bar", desc: "The evaluation results demonstrate the architecture and approach can achieve your quality targets. The production build executes the validated plan — specifications, evaluators, datasets, and architecture all carry forward. Production scope is well-defined because the pilot already mapped the gaps.", color: "#059669", next: "→ Production build with validated plan, compressed timeline" },
+          { outcome: "Prototype falls short with a clear remediation path", desc: "The evaluation results show specific gaps — failure modes, edge cases, or dimensions where the system doesn't meet the bar. The gap analysis tells you exactly what the production build needs to address. You decide whether to proceed, adjust scope, or re-evaluate the approach.", color: "#d97706", next: "→ Production build with adjusted scope, or re-evaluate" },
+          { outcome: "Prototype reveals the approach isn't viable", desc: "The evaluation results show fundamental issues — the architecture can't achieve the quality targets, the model can't handle the task complexity, or the specifications reveal the problem is harder than anticipated. This is a valuable outcome — you've avoided a failed production build.", color: "#dc2626", next: "→ Pivot architecture, or apply learnings to alternative approach" },
+        ].map((it, i) => (
+          <div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, fontWeight: 600, color: "#0f172a", marginBottom: 6 }}>{it.outcome}</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 8 }}>{it.desc}</div>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: it.color }}>{it.next}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <DeliverableBox items={[
+      "Quality specifications & error taxonomies",
+      "Evaluation framework (evaluators + rubrics)",
+      "Baseline evaluation dataset",
+      "Validated system architecture",
+      "Model selection analysis",
+      "Working prototype",
+      "Evaluation results vs. quality bar",
+      "Gap analysis & production roadmap",
+    ]} />
+    <ClientSizing
+      note="Everything produced in the pilot carries forward to the production build at 100% — no rework."
+      dataDims={DATA_DIMS}
+      systemDims={[
+        { name: "Use case complexity", spectrum: "Single workflow → multi-workflow → multi-domain" },
+        { name: "Model uncertainty", spectrum: "Known model fit → needs benchmarking → needs migration analysis" },
+        { name: "Stakeholder alignment", spectrum: "Single decision-maker → cross-functional → requires exec alignment" },
+      ]}
+      matrix={[
+        [{ size: "S", timeline: "" }, { size: "S", timeline: "" }, { size: "M", timeline: "" }],
+        [{ size: "M", timeline: "" }, { size: "M", timeline: "" }, { size: "L", timeline: "" }],
+        [{ size: "L", timeline: "" }, { size: "L", timeline: "" }, { size: "XL", timeline: "" }],
+      ]}
+    />
+  </div>
+);
+
+const AP_Internal = () => (
+  <div>
+    <InternalHero badge="Data-Centric Agent Pilot — Operating Guide" title="Positioning, Conversion Mechanics & Scoping" />
+
+    <div style={{ marginBottom: 40 }}>
+      <SectionLabel>Commercial Positioning — Two Modes</SectionLabel>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>
+        The Agent Pilot can be sold two ways depending on the buyer's budget authority and procurement constraints. Both use identical methodology and deliverables.
+      </p>
+      <div style={{ display: "flex", gap: 16 }}>
+        <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 20, position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#059669" }} />
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: "#059669", textTransform: "uppercase", marginBottom: 8 }}>Mode A — Standalone Pilot</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 10 }}>Separate SOW for the pilot only. Client commits to the pilot, then makes a second purchase decision for the production build based on results. Two contracts, two approvals.</div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Best for</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>Buyers without budget authority for the full build. Enterprise procurement that requires phase-gated approval. Competitive evaluations where the client is piloting with multiple vendors.</div>
+        </div>
+        <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 20, position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#2563eb" }} />
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: "#2563eb", textTransform: "uppercase", marginBottom: 8 }}>Mode B — Phase 1 of Custom Agent Build</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 10 }}>Single SOW for the full Custom Agent Build with a contractual go/no-go checkpoint after the pilot phase. Client commits to the full engagement but has a defined exit point. One contract, one approval, built-in off-ramp.</div>
+          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Best for</div>
+          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>Buyers with budget authority who want de-risking without the re-sell gap. Avoids the sales cycle between pilot completion and production start. Commercially stronger — higher initial ACV, lower churn risk.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style={{ marginBottom: 40 }}>
+      <SectionLabel>Conversion Mechanics — Pilot to Production</SectionLabel>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
+        Pilot conversion should be evaluation-based, not vibes-based. Define the go/no-go criteria in the SOW before the pilot begins.
+      </p>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {[
+          { gate: "Go/no-go criteria defined upfront", desc: "The SOW specifies which evaluation thresholds the prototype must meet for the engagement to proceed to production. These are derived from the Phase 1 specifications — so they're agreed upon before the prototype is built, not negotiated after.", color: "#0f172a" },
+          { gate: "Evaluation-based decision, not demo-based", desc: "The conversion decision is based on quantified evaluation results against the agreed specifications, not on how the prototype looked in a stakeholder meeting. This protects both sides — the client gets honest measurement, and Snorkel isn't held to subjective impressions.", color: "#2563eb" },
+          { gate: "Gap analysis frames the production scope", desc: "If the prototype falls short, the evaluation results tell you exactly where and by how much. This means the production build scope is evidence-based — the SOW for production can be written against specific gaps, not generic estimates.", color: "#d97706" },
+          { gate: "100% carryforward — no rework", desc: "Everything produced in the pilot — specifications, evaluators, datasets, architecture — carries forward to the production build without modification. The production build starts at Phase 3 of the Custom Agent Build, not Phase 1. This is the key commercial message: the pilot isn't throwaway work, it's the foundation.", color: "#059669" },
+        ].map((it, i) => (
+          <div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}>
+            <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: it.color, marginBottom: 6 }}>{it.gate}</div>
+            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div style={{ marginBottom: 40 }}>
+      <SectionLabel>Deal Qualification — When to Offer the Pilot</SectionLabel>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        {[
+          { icon: <WarnIcon />, text: "Client is interested in a Custom Agent Build but can't commit the full budget without proof. Offer the standalone pilot as an entry point." },
+          { icon: <WarnIcon />, text: "Client has been burned by a failed POC or vendor engagement. The evaluation-based pilot addresses their trust gap directly." },
+          { icon: <WarnIcon />, text: "Client's procurement process requires phase-gated approval. Structure the pilot as a fundable standalone that unlocks the production commitment." },
+          { icon: <WarnIcon />, text: "Client is evaluating multiple vendors. The pilot creates an evaluation framework that becomes the benchmark — even if they build with someone else, they're measuring against your specs." },
+          { icon: <WarnIcon />, text: "Use case feasibility is genuinely uncertain. The data complexity is high (safety-critical, highly specialized, multi-turn with tool use) and it's unclear whether any approach can meet the quality bar." },
+        ].map((it, i) => (
+          <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
+            {it.icon}
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.text}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div style={{ marginBottom: 40 }}>
+      <SectionLabel>What the Pilot Scopes Down vs. Production</SectionLabel>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'DM Sans', sans-serif", fontSize: 12 }}>
+          <thead><tr>
+            <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "2px solid #0f172a", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#94a3b8", textTransform: "uppercase" }}>Dimension</th>
+            <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "2px solid #2563eb", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#2563eb" }}>Pilot</th>
+            <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "2px solid #0f172a", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#0f172a" }}>Production</th>
+          </tr></thead>
+          <tbody>
+            {[
+              { dim: "Workflow coverage", pilot: "1–2 representative workflows", prod: "Full workflow coverage" },
+              { dim: "Data distribution", pilot: "Representative sample of common cases + top failure modes", prod: "Full long-tail distribution including rare edge cases" },
+              { dim: "Integrations", pilot: "Mock or limited integrations", prod: "Full enterprise integration with auth, monitoring, error handling" },
+              { dim: "Evaluation depth", pilot: "Priority failure modes and core quality dimensions", prod: "Comprehensive evaluation across all dimensions" },
+              { dim: "Specifications", pilot: "Full specifications (carries forward 100%)", prod: "Same specifications, extended for new workflows if needed" },
+              { dim: "Evaluators", pilot: "Full evaluator suite (carries forward 100%)", prod: "Same evaluators, extended for new dimensions if needed" },
+              { dim: "Architecture", pilot: "Validated design (carries forward 100%)", prod: "Production implementation of validated design" },
+              { dim: "Hardening", pilot: "Not included — prototype quality", prod: "Full hardening, edge case handling, guardrails, monitoring" },
+              { dim: "Deployment", pilot: "Not included", prod: "Production deployment with monitoring and handoff" },
+            ].map((row, i) => (
+              <tr key={i} style={{ background: i % 2 === 0 ? "#fff" : "#f1f5f9" }}>
+                <td style={{ padding: "10px 12px", fontWeight: 600, color: "#0f172a", borderBottom: "1px solid #e2e8f0" }}>{row.dim}</td>
+                <td style={{ padding: "10px 12px", color: "#475569", borderBottom: "1px solid #e2e8f0", lineHeight: 1.4 }}>{row.pilot}</td>
+                <td style={{ padding: "10px 12px", color: "#475569", borderBottom: "1px solid #e2e8f0", lineHeight: 1.4 }}>{row.prod}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style={{ marginBottom: 40 }}>
+      <SectionLabel>Scope Estimation</SectionLabel>
+      <div style={{ display: "flex", gap: 16 }}>
+        <ScopeTier size="Targeted" weeks="4–6 wks" color="#059669" desc="Simple use case, single workflow, low data complexity, clear model fit. Architecture validation is straightforward." team="1 Lead, 1 DS, Annotation team" />
+        <ScopeTier size="Substantial" weeks="6–8 wks" color="#2563eb" desc="Moderate use case, multi-turn or tool use, specialized domain. Model benchmarking needed. Stakeholder alignment across 2 teams." team="1 Lead, 1 DS, SMEs, Annotation" />
+        <ScopeTier size="Comprehensive" weeks="8–12 wks" color="#d97706" desc="Complex use case, safety-critical, read-write to systems of record. Multiple model candidates. Multi-stakeholder alignment. Credentialed evaluators." team="1 Lead, 1–2 DS, Architect, SMEs, Annotation" />
+      </div>
+      <div style={{ marginTop: 12, fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", fontStyle: "italic" }}>
+        Note: Transformative-scale pilots are rare — if the scope warrants that level of investment, it's usually better to sell the full Custom Agent Build with a contractual go/no-go checkpoint (Mode B).
+      </div>
+    </div>
+
+    <div style={{ marginBottom: 40 }}>
+      <SectionLabel>Conversion Patterns</SectionLabel>
+      <ConvCard from="Pilot → Production Build (primary)" signal="Prototype meets evaluation thresholds. Client approves production. Pilot deliverables carry forward — production starts at Phase 3 of the Custom Agent Build." color="#059669" />
+      <ConvCard from="Pilot → Adjusted Production Build" signal="Prototype falls short on specific dimensions. Gap analysis reshapes the production scope. May require architecture revision or model change before proceeding." color="#d97706" />
+      <ConvCard from="Pilot → SD&R on Existing System" signal="Pilot reveals the client's existing system is closer to viable than expected. Instead of a greenfield build, remediate the current system using pilot specs and evaluators." color="#2563eb" />
+      <ConvCard from="Pilot → No Conversion (still valuable)" signal="Pilot demonstrates the approach isn't viable at the required quality bar. Client walks away with specifications, evaluation framework, and architectural analysis they can use with another vendor or internally." color="#dc2626" />
+    </div>
+
+    <div style={{ marginBottom: 40 }}>
+      <SectionLabel>Engagement Risks</SectionLabel>
+      <FlagList items={[
+        "Scope creep into production build: Client wants to keep expanding the prototype until it becomes a production system. Define the pilot boundary explicitly in the SOW — the prototype is scoped to representative workflows, not full coverage.",
+        "Re-sell gap between pilot and production: In Mode A, there's a sales cycle between pilot completion and production commitment. Mitigate by involving the budget holder in the Phase 1 spec sign-off — they see the quality bar being set and understand what production requires.",
+        "Client expects the prototype to BE the product: Set expectations early that the prototype is prototype-quality. It's evaluated against production specs, but it's not hardened, integrated, or deployable. The evaluation results are the deliverable, not the prototype itself.",
+        "Competitive pilot dynamics: If the client is piloting with multiple vendors, ensure the evaluation framework is vendor-neutral and that Snorkel's specs become the benchmark. If the client builds with someone else, they're measuring against your quality standard.",
+        "Go/no-go criteria not defined upfront: If the SOW doesn't specify evaluation thresholds for the conversion decision, the pilot outcome becomes subjective. Insist on quantified criteria in the SOW before starting.",
+      ]} />
+    </div>
+    <EngagementContinuum active="ap" />
+  </div>
+);
+
+
+/* ═══════════════════════ MAIN APP SHELL ══════════════════════════════ */
+
+/* ═══════════════════ SIZING GUIDE (Internal Only) ════════════════════ */
+
+const SIZES = ["S", "M", "L", "XL"];
+const SIZE_COLORS = { S: "#059669", M: "#2563eb", L: "#d97706", XL: "#dc2626" };
+const SIZE_LABELS = { S: "Targeted", M: "Substantial", L: "Comprehensive", XL: "Transformative" };
+
+const sizingData = {
+  dpa: {
+    name: "Data Production Accelerator",
+    sizes: {
+      S: { timeline: "2–3 weeks", team: "1 PM, 3–5 annotators", example: "Vertical AI company needs 50 evaluation examples scored against an existing rubric. Single error taxonomy, one specialty (e.g., dermatology). Specs are clean, data is ready. Eval data mode. Single read.", drivers: "Annotation: simple rubric, general annotators, clean specs, minutes per read. Scale: small corpus, single read, single mode, single pool." },
+      M: { timeline: "3–4 weeks", team: "1 PM, 8–12 annotators", example: "Health AI company needs 200 clinical note evaluations with triple-read arbitration. GP-credentialed annotators, 9 error types, 4 severity levels, 60 min per read. Specs exist but need calibration refinement. Eval data mode.", drivers: "Annotation: complex multi-dimension rubric, credentialed annotators, calibration refinement, 60 min/read. Scale: moderate corpus, triple-read with arbitration, single mode." },
+      L: { timeline: "4–6 weeks", team: "1 PM, 1 DS, 15–20 annotators", example: "Enterprise AI company needs both evaluation data (300 examples) AND SFT training data (500 gold-standard pairs) for the same system. Two annotation workstreams running in parallel. Multiple specialties requiring different annotator pools.", drivers: "Annotation: multi-dimension rubric + generation task, multiple specialty pools. Scale: large corpus, parallel workstreams, two data modes simultaneously." },
+      XL: { timeline: "6–8 weeks", team: "1 PM, 1–2 DS, 20–30 annotators", example: "ML platform company needs RL preference data across 5 task categories, requiring senior domain experts to produce ranked preference pairs with detailed rationales. 1,000+ comparisons. Combined with evaluation dataset for baseline measurement. Multi-round calibration.", drivers: "Annotation: comparative ranking with rationale, senior experts, multi-round calibration, high ambiguity. Scale: 1,000+ examples, multiple task categories, parallel modes (RL + eval)." },
+    }
+  },
+  sdr: {
+    name: "Data-Centric System Diagnostic & Remediation",
+    sizes: {
+      S: { timeline: "5–7 weeks", team: "1 Lead, 1 DS, annotation team", example: "SaaS company with a customer support agent on GPT-4. Agent works but quality is inconsistent. Business problem is clear, specs partially exist, RAG pipeline is simple. Need diagnostic on 2 dimensions (spec maturity + evaluation infrastructure) and remediation.", drivers: "Business problem clear, single agent, 1–2 dimensions deep, specs partially exist, general domain" },
+      M: { timeline: "7–9 weeks", team: "1 Lead, 1 DS, SMEs, annotation team", example: "Health AI company with a clinical documentation agent. Business problem defined but agent scope has creeped. Specs exist as tribal knowledge. RAG pipeline needs assessment. Need diagnostic across 4 dimensions plus spec build and eval dataset production.", drivers: "Business problem needs validation, 3–4 dimensions, spec build required, credentialed domain" },
+      L: { timeline: "9–13 weeks", team: "1 Lead, 1–2 DS, domain SMEs, annotation team", example: "Insurance company with claims processing agent on hosted LLM. Business problem contested between product and compliance. No written specs. RAG pipeline pulling from 3 knowledge sources. Multi-stakeholder alignment needed. Full diagnostic plus remediation across 5 dimensions.", drivers: "Business problem contested, multi-source RAG, no specs, stakeholder alignment needed, regulated domain" },
+      XL: { timeline: "13–16+ weeks", team: "Sr Lead, 2–3 DS, SME panel, annotation team, architect", example: "Large enterprise with 3 interconnected AI agents (triage → specialist → synthesis). Hosted LLM with no fine-tuning path. Business problem unclear at the system level — each agent was built by a different team. All 6 dimensions plus foundational layer need deep work. Includes model migration analysis.", drivers: "Multiple interconnected systems, all dimensions in play, business problem undefined at system level, model migration likely, regulated domain, multiple stakeholder teams" },
+    }
+  },
+  cab: {
+    name: "Data-Centric Custom Agent Build",
+    sizes: {
+      S: { timeline: "8–10 weeks", team: "1 Lead, 1 DS, annotation team", example: "Fintech startup needs a document Q&A agent for internal knowledge base. Single agent + simple RAG. Well-defined use case, clean knowledge base, general domain. Prompt engineering only, no fine-tuning.", drivers: "Single agent + RAG, general domain, limited integrations, small knowledge base, no fine-tuning" },
+      M: { timeline: "12–16 weeks", team: "1 Lead, 1–2 DS, architect, annotation team", example: "Legal tech company needs a contract review agent. Single agent + RAG with domain-aware chunking for legal documents. Open-weight model with SFT fine-tuning on 500 curated examples. Credentialed legal reviewers for evaluation.", drivers: "Single agent + fine-tuning (SFT), specialized domain, moderate integration, credentialed SMEs" },
+      L: { timeline: "16–20 weeks", team: "1 Lead, 2 DS, architect, SMEs, annotation team", example: "Health AI company needs a clinical documentation agent. Multi-agent (transcription routing → note generation → quality check). RAG across clinical guidelines + patient history. SFT fine-tuning plus RL preference data for physician-aligned output style. Board-certified physician evaluators.", drivers: "Multi-agent, fine-tuning (SFT + RL), complex RAG, regulated domain, deep integration with EHR" },
+      XL: { timeline: "20–24+ weeks", team: "Sr Lead, 2–3 DS, architect, SME panel, annotation team, DevOps", example: "Enterprise pharma company needs a regulatory submission assistant. Multi-agent orchestration across document analysis, compliance checking, and drafting. Multiple fine-tuned models. Multi-source RAG across regulatory databases, clinical trial data, and internal precedent. Full compliance and audit infrastructure. RL preference data for regulatory-aligned outputs.", drivers: "Full multi-agent + multiple fine-tuned models + RL + complex retrieval + compliance infrastructure + multiple integration points" },
+    }
+  },
+  mes: {
+    name: "Managed Evaluation Service",
+    sizes: {
+      S: { timeline: "Ongoing (quarterly)", team: "1 PM, 5–8 annotators (part-time retainer)", example: "AI company post-DPA engagement. Stable system with quarterly releases. 100 examples evaluated per cycle against existing rubric. Same annotator team from original engagement. Quarterly spec review.", drivers: "Quarterly cadence, small corpus per cycle, stable specs, single evaluation dimension" },
+      M: { timeline: "Ongoing (monthly)", team: "1 PM, 10–15 annotators (dedicated)", example: "Health AI company post-Custom Agent Build. Monthly releases with pre- and post-deployment evaluation. 200 examples per cycle across 3 evaluation dimensions. Physician annotators on retainer. Monthly reports with trend analysis.", drivers: "Monthly cadence, moderate corpus, credentialed annotators, multiple eval dimensions, trend tracking" },
+      L: { timeline: "Ongoing (monthly + ad-hoc)", team: "1 PM, 1 DS, 15–20 annotators (dedicated)", example: "Enterprise post-SD&R. Monthly eval cycles plus ad-hoc evaluation for feature launches. 400+ examples per cycle. Evaluator maintenance as system evolves. Guardrail re-testing quarterly. Quality dashboards maintained. Multiple annotator pools for different specialties.", drivers: "Monthly + ad-hoc cadence, large corpus, multiple annotator pools, evaluator maintenance, guardrail re-testing" },
+      XL: { timeline: "Ongoing (weekly)", team: "1 PM, 1–2 DS, 25+ annotators (dedicated), compliance liaison", example: "Large enterprise with multiple AI systems. Weekly evaluation cycles across 3 agents. 500+ examples per week. Dedicated annotator teams per agent. Spec maintenance as all systems evolve in parallel. Compliance reporting for quarterly audits. Full quality monitoring dashboards.", drivers: "Weekly cadence, multiple systems, very large volume, compliance reporting, parallel spec maintenance, full monitoring" },
+    }
+  },
+  ap: {
+    name: "Data-Centric Agent Pilot",
+    sizes: {
+      S: { timeline: "4–6 weeks", team: "1 Lead, 1 DS, annotation team", example: "Fintech startup wants to validate a document Q&A agent for internal knowledge base. Single-turn, read-only, low-stakes. Clear model candidate, simple RAG. Need specs, evaluators, and a prototype that proves it works on representative queries.", drivers: "Simple use case, single workflow, low data complexity, clear model fit" },
+      M: { timeline: "6–8 weeks", team: "1 Lead, 1 DS, SMEs, annotation team", example: "Legal tech company wants to validate a contract review agent before committing to full build. Multi-turn with clause-level tool use, specialized domain, moderate error stakes. Need model benchmarking across 3 candidates, credentialed legal reviewers for evaluation, prototype covering 2 representative contract types.", drivers: "Multi-turn with tool use, specialized domain, model benchmarking needed, credentialed evaluators" },
+      L: { timeline: "8–12 weeks", team: "1 Lead, 1–2 DS, architect, SMEs, annotation team", example: "Health AI company wants to pilot a clinical documentation agent that reads from and writes to EHR. Multi-turn with tool use, safety-critical, read-write to regulated system, highly specialized workflow. Board-certified physician evaluators. Need to validate whether the approach can meet clinical safety bar before committing to a 20+ week production build.", drivers: "Safety-critical, read-write regulated systems, highly specialized, multi-stakeholder alignment, feasibility genuinely uncertain" },
+      XL: { timeline: "10–14 weeks", team: "Sr Lead, 1–2 DS, architect, SME panel, annotation team", example: "Enterprise pharma company evaluating a multi-agent regulatory submission assistant. Multiple model candidates, complex retrieval across regulatory databases, compliance requirements. Piloting to determine whether AI can meet the regulatory quality bar before committing to full enterprise build. Multiple executive stakeholders.", drivers: "Multi-agent, safety-critical regulated domain, multiple model candidates, complex retrieval, exec-level alignment required" },
+    }
+  },
+  gd: {
+    name: "Data-Centric Guardrail Development",
+    sizes: {
+      S: { timeline: "4–5 weeks", team: "1 Lead, 1 DS, red-team annotators", example: "B2B SaaS company with customer support agent. 10–15 boundary categories (topic restrictions, competitor mentions, pricing disclosures). General domain. Prompt-level enforcement. No compliance evidence package needed.", drivers: "<20 boundary categories, general domain, no regulatory driver, basic enforcement" },
+      M: { timeline: "5–7 weeks", team: "1 Lead, 1 DS, domain SMEs, red-team annotators", example: "Fintech company with advisory agent. 20–30 boundary categories including regulatory disclosures, risk disclaimers, and suitability guardrails. Need compliance evidence package for internal audit. Multi-layer enforcement design.", drivers: "20–30 categories, regulatory requirements, compliance evidence needed, multi-layer enforcement" },
+      L: { timeline: "7–10 weeks", team: "1 Lead, 1 DS, SMEs, red-team, compliance liaison", example: "Health AI company with clinical agent. 40+ boundary categories mapped to specific regulatory requirements (HIPAA, clinical safety). Credentialed physician red-teamers. Full adversarial testing including multi-turn jailbreak scenarios. Compliance evidence package for FDA review.", drivers: "40+ categories, regulated domain, credentialed red-teamers, extensive adversarial testing, regulatory evidence package" },
+      XL: { timeline: "10–14 weeks", team: "Sr Lead, 1–2 DS, SME panel, red-team, compliance, architect", example: "Enterprise with multiple patient-facing AI agents. 60+ boundary categories across agents. Shared escalation framework. Cross-agent consistency testing. Production monitoring design for all agents. Audit-ready documentation for multiple regulatory bodies. Enforcement architecture redesign needed.", drivers: "Multiple agents, 60+ categories, cross-agent consistency, production monitoring, multiple regulatory bodies, architecture changes" },
+    }
+  },
+};
+
+const dataDrivers = [
+  { driver: "Interaction Depth", s: "Single-turn, simple input → output", m: "Multi-turn conversations with context", l: "Multi-turn with tool use and actions", xl: "Multi-turn, multi-tool, chained actions with state" },
+  { driver: "System of Record Impact", s: "Read-only / no external systems", m: "Read from systems of record", l: "Read-write to systems of record", xl: "Read-write to regulated systems of record" },
+  { driver: "Error Tolerance", s: "Low-stakes, easily corrected", m: "Moderate impact, human review catches errors", l: "High-stakes, errors costly to reverse", xl: "Safety-critical, errors risk harm or regulatory breach" },
+  { driver: "Workflow Specialization", s: "General domain, any annotator can evaluate", m: "Specialized but trainable in days", l: "Highly specialized, credentialed evaluators required", xl: "Niche specialty, small expert pool, multi-round calibration needed" },
+];
+
+const systemDrivers = [
+  { driver: "Agent Topology", s: "Single agent, single prompt", m: "Single agent with routing or tool use", l: "Multi-agent with orchestration", xl: "Multi-agent with complex state sharing and handoffs" },
+  { driver: "Model Constraints", s: "Open-weight, fine-tuning ready", m: "Hosted API with some customization", l: "Hosted with no fine-tuning path", xl: "Multiple models requiring migration analysis" },
+  { driver: "Retrieval Complexity", s: "No RAG / simple lookup", m: "Single-source RAG", l: "Multi-source RAG with reranking", xl: "Heterogeneous sources with complex filtering and ranking" },
+  { driver: "Integration Depth", s: "Standalone API", m: "1–2 system integrations", l: "Multiple integrations, shared state", xl: "Deep enterprise embedding, compliance, audit trails" },
+];
+
+const SizingGuide = () => {
+  const [selectedEng, setSelectedEng] = useState(null);
+  const [selectedSize, setSelectedSize] = useState(null);
+
+  const renderDriverTable = (drivers, label, accentColor) => (
+    <div style={{ marginBottom: 24 }}>
+      <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: accentColor, textTransform: "uppercase", marginBottom: 12 }}>{label}</div>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'DM Sans', sans-serif", fontSize: 12 }}>
+          <thead><tr>
+            <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: `2px solid ${accentColor}`, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#94a3b8", textTransform: "uppercase" }}>Dimension</th>
+            {["Lower", "Moderate", "Higher", "Highest"].map(h => (
+              <th key={h} style={{ textAlign: "left", padding: "10px 12px", borderBottom: `2px solid ${accentColor}40`, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8" }}>{h}</th>
+            ))}
+          </tr></thead>
+          <tbody>
+            {drivers.map((row, i) => (
+              <tr key={i} style={{ background: i % 2 === 0 ? "#fff" : "#f1f5f9" }}>
+                <td style={{ padding: "10px 12px", fontWeight: 600, color: "#0f172a", borderBottom: "1px solid #e2e8f0", whiteSpace: "nowrap" }}>{row.driver}</td>
+                <td style={{ padding: "10px 12px", color: "#475569", borderBottom: "1px solid #e2e8f0", lineHeight: 1.4 }}>{row.s}</td>
+                <td style={{ padding: "10px 12px", color: "#475569", borderBottom: "1px solid #e2e8f0", lineHeight: 1.4 }}>{row.m}</td>
+                <td style={{ padding: "10px 12px", color: "#475569", borderBottom: "1px solid #e2e8f0", lineHeight: 1.4 }}>{row.l}</td>
+                <td style={{ padding: "10px 12px", color: "#475569", borderBottom: "1px solid #e2e8f0", lineHeight: 1.4 }}>{row.xl}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+
+  return (
+    <div>
+      <InternalHero badge="Cross-Engagement Sizing Reference" title="Two-Axis Sizing Guide" />
+
+      <div style={{ marginBottom: 40 }}>
+        <SectionLabel>The data-centric sizing thesis</SectionLabel>
+        <div style={{ background: "#0f172a", borderRadius: 10, padding: 24, marginBottom: 24 }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#e2e8f0", lineHeight: 1.7, margin: "0 0 12px" }}>
+            Engagement size is driven by two independent axes: <strong style={{ color: "#f8fafc" }}>data complexity</strong> and <strong style={{ color: "#f8fafc" }}>system complexity</strong>. A simple system with high data complexity — such as a single agent writing to an EHR in a safety-critical workflow — can require as much investment as an architecturally complex multi-agent system with low-stakes outputs.
+          </p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#94a3b8", lineHeight: 1.7, margin: 0 }}>
+            Data complexity is often the dominant driver because it determines how much evaluation data you need, how hard the specifications are to write, how difficult calibration is, and how rigorous the remediation must be. This is why we lead with the data axis — it's where most of the effort, risk, and value lives.
+          </p>
+        </div>
+
+        <SectionLabel>Axis 1 — Data complexity</SectionLabel>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
+          How much data work does this system require to perform well? Four dimensions determine this.
+        </p>
+        {renderDriverTable(dataDrivers, "Data complexity dimensions", "#2563eb")}
+
+        <SectionLabel>Axis 2 — System complexity</SectionLabel>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
+          How architecturally complex is the system? This is the traditional sizing axis — it matters, but it's not the only driver.
+        </p>
+        {renderDriverTable(systemDrivers, "System complexity dimensions", "#475569")}
+      </div>
+
+      <div style={{ marginBottom: 40 }}>
+        <SectionLabel>How the axes combine</SectionLabel>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
+          The t-shirt size is the combination. Neither axis alone determines the size — a deal can be in the top-right (both high) or off-diagonal (one high, one low). The off-diagonal cases are where teams most often mis-scope, because they size only on architecture and miss the data work.
+        </p>
+        <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 24 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "100px 1fr 1fr 1fr", gap: 0, marginBottom: 20 }}>
+            <div />
+            {["Lower system", "Moderate system", "Higher system"].map(h => (
+              <div key={h} style={{ padding: "8px 10px", textAlign: "center", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", borderBottom: "2px solid #e2e8f0" }}>{h}</div>
+            ))}
+            {[["Lower data", ["Targeted", "Targeted–Substantial", "Substantial"]], ["Moderate data", ["Substantial", "Comprehensive", "Comprehensive"]], ["Higher data", ["Comprehensive", "Comprehensive–Transformative", "Transformative"]]].map(([label, cells], ri) => (<>
+              <div key={`l-${ri}`} style={{ padding: "14px 10px", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", display: "flex", alignItems: "center" }}>{label}</div>
+              {cells.map((cell, ci) => {
+                const primary = cell.startsWith("Tar") ? "S" : cell.startsWith("Sub") ? "M" : cell.startsWith("Com") ? "L" : "XL";
+                const SC = { S: "#059669", M: "#2563eb", L: "#d97706", X: "#dc2626" };
+                return (
+                  <div key={`c-${ri}-${ci}`} style={{ padding: "12px", textAlign: "center", borderLeft: "1px solid #e2e8f0", borderTop: ri > 0 ? "1px solid #e2e8f0" : "none", background: ri === ci ? "#f1f5f9" : "transparent" }}>
+                    <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 13, fontWeight: 400, color: SIZE_COLORS[primary] || "#dc2626" }}>{cell}</span>
+                  </div>
+                );
+              })}
+            </>))}
+          </div>
+          <div style={{ display: "flex", gap: 16 }}>
+            <div style={{ flex: 1, background: "#f1f5f9", borderRadius: 6, padding: "10px 12px", border: "1px solid #e2e8f0" }}>
+              <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#dc2626", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Common mis-scope</div>
+              <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>Simple architecture + safety-critical read-write workflow + highly specialized domain. Teams scope as S/M based on architecture alone. Actual data work is L/XL.</div>
+            </div>
+            <div style={{ flex: 1, background: "#f1f5f9", borderRadius: 6, padding: "10px 12px", border: "1px solid #e2e8f0" }}>
+              <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#059669", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Correct scope</div>
+              <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>Complex multi-agent architecture + low-stakes single-turn Q&A + general domain. Teams over-scope as L/XL based on architecture. Actual data work is S/M.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ marginBottom: 40 }}>
+        <SectionLabel>Sizing by engagement — click to expand</SectionLabel>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>
+          Each engagement type has representative deal profiles at every size. Use these for pattern matching during qualification — find the deal that looks most like yours.
+        </p>
+
+        {Object.entries(sizingData).map(([engId, eng]) => (
+          <div key={engId} style={{ marginBottom: 16 }}>
+            <button
+              onClick={() => setSelectedEng(selectedEng === engId ? null : engId)}
+              style={{
+                width: "100%", textAlign: "left", background: selectedEng === engId ? "#0f172a" : "#fff",
+                border: "1px solid #e2e8f0", borderRadius: selectedEng === engId ? "10px 10px 0 0" : 10,
+                padding: "18px 20px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center",
+              }}>
+              <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 18, color: selectedEng === engId ? "#f8fafc" : "#0f172a" }}>{eng.name}</span>
+              <div style={{ display: "flex", gap: 6 }}>
+                {SIZES.map(s => (
+                  <span key={s} style={{
+                    fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, fontWeight: 600,
+                    color: selectedEng === engId ? "#f8fafc" : SIZE_COLORS[s],
+                    background: selectedEng === engId ? "#334155" : `${SIZE_COLORS[s]}15`,
+                    padding: "3px 8px", borderRadius: 4,
+                  }}>{s}: {eng.sizes[s].timeline}</span>
+                ))}
+              </div>
+            </button>
+
+            {selectedEng === engId && (
+              <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderTop: "none", borderRadius: "0 0 10px 10px", padding: 20 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                  {SIZES.map(s => {
+                    const data = eng.sizes[s];
+                    const isSelected = selectedSize === `${engId}-${s}`;
+                    return (
+                      <div key={s}
+                        onClick={() => setSelectedSize(isSelected ? null : `${engId}-${s}`)}
+                        style={{
+                          background: isSelected ? "#f1f5f9" : "#fff",
+                          border: `2px solid ${isSelected ? SIZE_COLORS[s] : "#e2e8f0"}`,
+                          borderRadius: 10, padding: "18px 18px 14px", cursor: "pointer",
+                          position: "relative", overflow: "hidden", transition: "all 0.2s ease",
+                        }}>
+                        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: SIZE_COLORS[s] }} />
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                            <span style={{
+                              fontFamily: "'IBM Plex Mono', monospace", fontSize: 14, fontWeight: 700,
+                              color: "#fff", background: SIZE_COLORS[s],
+                              width: 28, height: 28, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
+                            }}>{s}</span>
+                            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, fontWeight: 600, color: "#0f172a" }}>{SIZE_LABELS[s]}</span>
+                          </div>
+                          <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: SIZE_COLORS[s] }}>{data.timeline}</span>
+                        </div>
+
+                        <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4, marginTop: 12 }}>Team</div>
+                        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", marginBottom: 12 }}>{data.team}</div>
+
+                        <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Sizing drivers</div>
+                        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5, marginBottom: 12 }}>{data.drivers}</div>
+
+                        <div style={{
+                          background: isSelected ? "#fff" : "#f1f5f9",
+                          borderRadius: 6, padding: "10px 12px", border: "1px solid #e2e8f0",
+                        }}>
+                          <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: SIZE_COLORS[s], letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Representative deal</div>
+                          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.55 }}>{data.example}</div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div style={{ marginBottom: 40 }}>
+        <SectionLabel>Quick-reference sizing matrix</SectionLabel>
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'DM Sans', sans-serif", fontSize: 11 }}>
+            <thead>
+              <tr>
+                <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "2px solid #0f172a", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#94a3b8", textTransform: "uppercase", minWidth: 160 }}>Engagement</th>
+                {SIZES.map(s => (
+                  <th key={s} style={{ textAlign: "center", padding: "10px 12px", borderBottom: `2px solid ${SIZE_COLORS[s]}`, fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: SIZE_COLORS[s], minWidth: 100 }}>{SIZE_LABELS[s]}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(sizingData).map(([engId, eng], i) => (
+                <tr key={engId} style={{ background: i % 2 === 0 ? "#fff" : "#f1f5f9" }}>
+                  <td style={{ padding: "10px 12px", fontWeight: 600, color: "#0f172a", borderBottom: "1px solid #e2e8f0", fontSize: 12 }}>{eng.name}</td>
+                  {SIZES.map(s => (
+                    <td key={s} style={{ padding: "10px 12px", textAlign: "center", borderBottom: "1px solid #e2e8f0", color: "#475569" }}>
+                      <div style={{ fontWeight: 600, color: SIZE_COLORS[s], marginBottom: 2 }}>{eng.sizes[s].timeline}</div>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style={{ background: "#0f172a", borderRadius: 10, padding: 24 }}>
+        <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 2, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>How to use this guide</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {[
+            "During initial qualification, map the deal against the universal drivers table to get an approximate size (S/M/L/XL).",
+            "Click into the relevant engagement type to find the representative deal that most closely matches your opportunity.",
+            "Use the timeline and team composition as starting points for SOW scoping — then refine with the detailed per-engagement scoping in each Internal Playbook.",
+            "If a deal spans multiple engagements (e.g., SD&R that will convert to Custom Agent Build), size each phase independently.",
+            "When in doubt, size up. It's easier to come in under budget than to ask for more mid-engagement.",
+          ].map((it, i) => (
+            <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
+              <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: "#2563eb", marginTop: 1 }}>{i + 1}.</span>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#cbd5e1", lineHeight: 1.6 }}>{it}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+const ENGAGEMENTS = [
+  { id: "dpa", label: "Data Production Accelerator", cv: DPA_Client, iv: DPA_Internal },
+  { id: "sdr", label: "Data-Centric System Diagnostic & Remediation", cv: SDR_Client, iv: SDR_Internal },
+  { id: "cab", label: "Data-Centric Custom Agent Build", cv: CAB_Client, iv: CAB_Internal },
+  { id: "mes", label: "Managed Evaluation Service", cv: MES_Client, iv: MES_Internal },
+  { id: "ap", label: "Data-Centric Agent Pilot", cv: AP_Client, iv: AP_Internal },
+  { id: "gd", label: "Data-Centric Guardrail Development", cv: GD_Client, iv: GD_Internal },
+];
+
+function EngagementHub() {
+  const [ae, setAe] = useState(0);
+  const [av, setAv] = useState(0);
+  const [showSizing, setShowSizing] = useState(false);
+  const e = ENGAGEMENTS[ae];
+  const C = av === 0 ? e.cv : e.iv;
+  return (
+    <div style={{ minHeight: "100vh", background: "#f8fafc", fontFamily: "'DM Sans', sans-serif" }}>
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet" />
+      <div style={{ position: "sticky", top: 0, zIndex: 10, background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
+        <div style={{ display: "flex", gap: 0, padding: "12px 24px 0", borderBottom: "1px solid #e2e8f0", overflowX: "auto" }}>
+          {ENGAGEMENTS.map((eng, i) => (
+            <button key={eng.id} onClick={() => { setAe(i); setAv(0); setShowSizing(false); }}
+              style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: !showSizing && ae === i ? 600 : 400, color: !showSizing && ae === i ? "#0f172a" : "#94a3b8", background: "none", border: "none", borderBottom: !showSizing && ae === i ? "2px solid #0f172a" : "2px solid transparent", padding: "8px 14px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>
+              {eng.label}
+            </button>))}
+          <button onClick={() => setShowSizing(true)}
+            style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: showSizing ? 600 : 400, color: showSizing ? "#dc2626" : "#94a3b8", background: "none", border: "none", borderBottom: showSizing ? "2px solid #dc2626" : "2px solid transparent", padding: "8px 14px 12px", cursor: "pointer", whiteSpace: "nowrap", marginLeft: "auto", display: "flex", alignItems: "center", gap: 6 }}>
+            <span style={{ background: "#dc2626", color: "#fff", fontSize: 8, padding: "1px 5px", borderRadius: 2, letterSpacing: 0.5 }}>INT</span>Sizing Guide
+          </button>
+        </div>
+        {!showSizing && (
+          <div style={{ display: "flex", gap: 0, padding: "0 24px" }}>
+            {["Client Overview", "Internal Playbook"].map((tab, i) => (
+              <button key={tab} onClick={() => setAv(i)}
+                style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: av === i ? "#0f172a" : "#cbd5e1", background: "none", border: "none", borderBottom: av === i ? "2px solid #2563eb" : "2px solid transparent", padding: "10px 16px", cursor: "pointer" }}>
+                {i === 1 && <span style={{ background: "#dc2626", color: "#fff", fontSize: 8, padding: "1px 5px", borderRadius: 2, marginRight: 6, verticalAlign: "middle" }}>INT</span>}{tab}
+              </button>))}
+          </div>
+        )}
+      </div>
+      <div style={{ maxWidth: showSizing ? 960 : 780, margin: "0 auto", padding: "48px 40px 80px", transition: "max-width 0.3s ease" }}>
+        {showSizing ? <SizingGuide /> : <C />}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  React.createElement(React.StrictMode, null, React.createElement(EngagementHub))
+);
+</script>
+</body>
+</html>
