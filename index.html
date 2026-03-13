@@ -27,12 +27,12 @@ const PhaseCard = ({ number, title, description, outputs }) => (
     <div style={{ marginBottom: 6 }}>
       <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: "#94a3b8", letterSpacing: 1 }}>PHASE {number}</span>
     </div>
-    <h3 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 22, fontWeight: 400, color: "#0f172a", margin: "0 0 12px" }}>{title}</h3>
-    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.65, color: "#475569", margin: "0 0 16px" }}>{description}</p>
+    <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, fontWeight: 600, color: "#0f172a", margin: "0 0 12px" }}>{title}</h3>
+    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, lineHeight: 1.65, color: "#475569", margin: "0 0 16px" }}>{description}</p>
     {outputs && (<div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 14 }}>
       <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1.5, textTransform: "uppercase" }}>Deliverables</span>
       <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 6 }}>
-        {outputs.map((o, i) => (<div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}><span style={{ color: "#2563eb", fontSize: 14, marginTop: 1 }}>→</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#334155", lineHeight: 1.5 }}>{o}</span></div>))}
+        {outputs.map((o, i) => (<div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}><span style={{ color: "#2563eb", fontSize: 14, marginTop: 1 }}>→</span><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#334155", lineHeight: 1.5 }}>{o}</span></div>))}
       </div>
     </div>)}
   </div>
@@ -43,23 +43,23 @@ const DimCard = ({ icon, title, subtitle, items, color }) => (
     <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: color || "#0f172a" }} />
     <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
       <span style={{ fontSize: 20 }}>{icon}</span>
-      <h3 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#0f172a", margin: 0 }}>{title}</h3>
+      <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 17, fontWeight: 600, color: "#0f172a", margin: 0 }}>{title}</h3>
     </div>
-    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", margin: "0 0 14px", lineHeight: 1.5 }}>{subtitle}</p>
+    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#94a3b8", margin: "0 0 14px", lineHeight: 1.5 }}>{subtitle}</p>
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      {items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><span style={{ color: "#2563eb", fontSize: 12, marginTop: 3, flexShrink: 0 }}>●</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.55 }}>{it}</span></div>))}
+      {items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><span style={{ color: "#2563eb", fontSize: 12, marginTop: 3, flexShrink: 0 }}>●</span><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.55 }}>{it}</span></div>))}
     </div>
   </div>
 );
 
-const BulletList = ({ items }) => (<div style={{ display: "flex", flexDirection: "column", gap: 14 }}>{items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><span style={{ color: "#2563eb", fontSize: 14, marginTop: 2, flexShrink: 0 }}>→</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}</div>);
-const FlagList = ({ items }) => (<div style={{ display: "flex", flexDirection: "column", gap: 10 }}>{items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><span style={{ color: "#dc2626", fontWeight: 700, fontSize: 16, marginTop: -1, flexShrink: 0 }}>⚑</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}</div>);
+const BulletList = ({ items }) => (<div style={{ display: "flex", flexDirection: "column", gap: 14 }}>{items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><span style={{ color: "#2563eb", fontSize: 14, marginTop: 2, flexShrink: 0 }}>→</span><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}</div>);
+const FlagList = ({ items }) => (<div style={{ display: "flex", flexDirection: "column", gap: 10 }}>{items.map((it, i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><span style={{ color: "#dc2626", fontWeight: 700, fontSize: 16, marginTop: -1, flexShrink: 0 }}>⚑</span><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}</div>);
 
 const DeliverableBox = ({ items }) => (
   <div style={{ background: "#0f172a", borderRadius: 10, padding: "32px 32px 28px", marginBottom: 48 }}>
     <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 2, color: "#2563eb", textTransform: "uppercase", marginBottom: 20 }}>What you walk away with</div>
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-      {items.map((it, i) => (<div key={i} style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#e2e8f0" }}><span style={{ color: "#2563eb" }}>◆</span>{it}</div>))}
+      {items.map((it, i) => (<div key={i} style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#e2e8f0" }}><span style={{ color: "#2563eb" }}>◆</span>{it}</div>))}
     </div>
   </div>
 );
@@ -69,9 +69,9 @@ const TimelineBox = ({ weeks, detail }) => (
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
       <div>
         <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 2, color: "#2563eb", textTransform: "uppercase", marginBottom: 6 }}>Typical timeline</div>
-        <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 28, color: "#0f172a" }}>{weeks}</div>
+        <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 26, color: "#0f172a" }}>{weeks}</div>
       </div>
-      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", textAlign: "right", lineHeight: 1.5 }}>{detail}</div>
+      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#94a3b8", textAlign: "right", lineHeight: 1.5 }}>{detail}</div>
     </div>
   </div>
 );
@@ -99,7 +99,7 @@ const ClientSizing = ({ dataDims, systemDims, matrix, note }) => {
   return (
     <div>
       <SectionLabel>Scope & investment</SectionLabel>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>
         Engagement scope is determined by two factors: how complex your data requirements are, and how complex your system is. Both matter — a simple system with safety-critical data needs can require more work than a complex system with low-stakes outputs.
       </p>
 
@@ -107,26 +107,26 @@ const ClientSizing = ({ dataDims, systemDims, matrix, note }) => {
       <div style={{ display: "flex", gap: 16, marginBottom: 24 }}>
         <div style={{ flex: 1, background: "#0f172a", borderRadius: 10, padding: "20px 18px" }}>
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>Data Complexity</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How much data work is required for the system to perform well?</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How much data work is required for the system to perform well?</div>
           {dataDims.map((d, i) => (
             <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
               <span style={{ color: "#2563eb", fontSize: 10, marginTop: 4, flexShrink: 0 }}>●</span>
               <div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: "#f8fafc", marginBottom: 1 }}>{d.name}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: "#f8fafc", marginBottom: 1 }}>{d.name}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
               </div>
             </div>
           ))}
         </div>
         <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "20px 18px" }}>
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>System Complexity</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How architecturally complex is the system itself?</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How architecturally complex is the system itself?</div>
           {systemDims.map((d, i) => (
             <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
               <span style={{ color: "#2563eb", fontSize: 10, marginTop: 4, flexShrink: 0 }}>●</span>
               <div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: "#0f172a", marginBottom: 1 }}>{d.name}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: "#0f172a", marginBottom: 1 }}>{d.name}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
               </div>
             </div>
           ))}
@@ -161,7 +161,7 @@ const ClientSizing = ({ dataDims, systemDims, matrix, note }) => {
                   transition: "all 0.2s ease",
                 }}>
                   <span style={{
-                    fontFamily: "'Instrument Serif', Georgia, serif",
+                    fontFamily: "'Poppins', sans-serif",
                     fontSize: 14,
                     color: heatText[intensity],
                     fontWeight: 400,
@@ -181,17 +181,17 @@ const ClientSizing = ({ dataDims, systemDims, matrix, note }) => {
             <div key={k} style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", background: t.fill, borderRadius: 6, border: `1px solid ${t.color}20` }}>
               <div style={{ width: 10, height: 10, borderRadius: "50%", background: t.color, flexShrink: 0 }} />
               <div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: t.color }}>{t.label}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: t.color }}>{t.label}</div>
               </div>
             </div>
           );
         })}
       </div>
 
-      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.6, padding: "12px 16px", background: "#f1f5f9", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.6, padding: "12px 16px", background: "#f1f5f9", borderRadius: 8, border: "1px solid #e2e8f0" }}>
         <strong style={{ color: "#475569" }}>Key insight:</strong> A simple system with high data complexity — such as a single agent writing to an EHR in a safety-critical workflow — can require as much or more investment as an architecturally complex system with lower data stakes. The data work scales with what's at risk, not just what's built.
       </div>
-      {note && <div style={{ marginTop: 16, fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.6, fontStyle: "italic" }}>{note}</div>}
+      {note && <div style={{ marginTop: 16, fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.6, fontStyle: "italic" }}>{note}</div>}
     </div>
   );
 };
@@ -206,8 +206,8 @@ const DATA_DIMS = [
 const Hero = ({ title, subtitle, breakTitle }) => (
   <div style={{ marginBottom: 48 }}>
     <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 3, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>Snorkel AI · Engagement Model</div>
-    <h1 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 42, fontWeight: 400, color: "#0f172a", margin: "0 0 16px", lineHeight: 1.15 }} dangerouslySetInnerHTML={{ __html: breakTitle || title }} />
-    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 17, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: 0 }}>{subtitle}</p>
+    <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 38, fontWeight: 600, color: "#0f172a", margin: "0 0 16px", lineHeight: 1.15 }} dangerouslySetInnerHTML={{ __html: breakTitle || title }} />
+    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 17, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: 0 }}>{subtitle}</p>
   </div>
 );
 
@@ -216,7 +216,7 @@ const InternalHero = ({ badge, title }) => (
     <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 3, color: "#dc2626", textTransform: "uppercase", marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
       <span style={{ background: "#dc2626", color: "#fff", fontSize: 9, padding: "2px 6px", borderRadius: 3, letterSpacing: 1 }}>INTERNAL</span>{badge}
     </div>
-    <h1 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 36, fontWeight: 400, color: "#0f172a", margin: "0 0 12px", lineHeight: 1.2 }}>{title}</h1>
+    <h1 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 32, fontWeight: 600, color: "#0f172a", margin: "0 0 12px", lineHeight: 1.2 }}>{title}</h1>
   </div>
 );
 
@@ -224,8 +224,8 @@ const GateCard = ({ gate, pass, fail, failLabel }) => (
   <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: 20 }}>
     <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: "#0f172a", fontWeight: 600, marginBottom: 12 }}>{gate}</div>
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><CheckIcon /><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}><strong style={{ color: "#0f172a" }}>Route here:</strong> {pass}</span></div>
-      <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><XIcon /><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}><strong style={{ color: "#dc2626" }}>{failLabel}:</strong> {fail}</span></div>
+      <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><CheckIcon /><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}><strong style={{ color: "#0f172a" }}>Route here:</strong> {pass}</span></div>
+      <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}><XIcon /><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}><strong style={{ color: "#dc2626" }}>{failLabel}:</strong> {fail}</span></div>
     </div>
   </div>
 );
@@ -237,19 +237,19 @@ const ScopeTier = ({ size, weeks, color, desc, team, acv }) => (
       <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color, textTransform: "uppercase" }}>{size}</div>
       {acv && <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: "#2563eb" }}>{acv}</div>}
     </div>
-    <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 22, color: "#0f172a", marginBottom: 10 }}>{weeks}</div>
-    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.6, margin: "0 0 12px" }}>{desc}</p>
+    <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 22, color: "#0f172a", marginBottom: 10 }}>{weeks}</div>
+    <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.6, margin: "0 0 12px" }}>{desc}</p>
     <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 10 }}>
       <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Typical Team</div>
-      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>{team}</div>
+      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>{team}</div>
     </div>
   </div>
 );
 
-const ProfileBox = ({ items }) => (<div style={{ background: "#f1f5f9", border: "1px solid #e2e8f0", borderRadius: 8, padding: 24 }}>{items.map((it, i) => (<p key={i} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, margin: i < items.length - 1 ? "0 0 12px" : 0 }}><strong>{it.label}:</strong> {it.text}</p>))}</div>);
-const QBlock = ({ area, questions }) => (<div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px" }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: "#2563eb", textTransform: "uppercase", marginBottom: 10 }}>{area}</div><div style={{ display: "flex", flexDirection: "column", gap: 4 }}>{questions.map((q, j) => (<div key={j} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#cbd5e1" }}>→</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.5 }}>{q}</span></div>))}</div></div>);
-const ConvCard = ({ from, signal, color }) => (<div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${color}`, marginBottom: 12 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color, marginBottom: 6 }}>{from}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{signal}</div></div>);
-const FindingCard = ({ category, color, findings }) => (<div style={{ marginBottom: 20 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1.5, color, textTransform: "uppercase", marginBottom: 10, display: "flex", alignItems: "center", gap: 8 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: color, display: "inline-block" }} />{category}</div><div style={{ display: "flex", flexDirection: "column", gap: 8 }}>{findings.map((f, i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6, padding: "12px 16px" }}><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 3 }}>{f.finding}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>{f.implication}</div></div>))}</div></div>);
+const ProfileBox = ({ items }) => (<div style={{ background: "#f1f5f9", border: "1px solid #e2e8f0", borderRadius: 8, padding: 24 }}>{items.map((it, i) => (<p key={i} style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, margin: i < items.length - 1 ? "0 0 12px" : 0 }}><strong>{it.label}:</strong> {it.text}</p>))}</div>);
+const QBlock = ({ area, questions }) => (<div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px" }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: "#2563eb", textTransform: "uppercase", marginBottom: 10 }}>{area}</div><div style={{ display: "flex", flexDirection: "column", gap: 4 }}>{questions.map((q, j) => (<div key={j} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#cbd5e1" }}>→</span><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.5 }}>{q}</span></div>))}</div></div>);
+const ConvCard = ({ from, signal, color }) => (<div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${color}`, marginBottom: 12 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color, marginBottom: 6 }}>{from}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{signal}</div></div>);
+const FindingCard = ({ category, color, findings }) => (<div style={{ marginBottom: 20 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1.5, color, textTransform: "uppercase", marginBottom: 10, display: "flex", alignItems: "center", gap: 8 }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: color, display: "inline-block" }} />{category}</div><div style={{ display: "flex", flexDirection: "column", gap: 8 }}>{findings.map((f, i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 6, padding: "12px 16px" }}><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 3 }}>{f.finding}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>{f.implication}</div></div>))}</div></div>);
 
 const EngagementContinuum = ({ active }) => (
   <div style={{ background: "#0f172a", borderRadius: 10, padding: 28 }}>
@@ -257,8 +257,8 @@ const EngagementContinuum = ({ active }) => (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
       {[{ name: "Data Production Accelerator", desc: "Client owns spec. We produce data.", id: "dpa" },{ name: "Data-Centric System Diagnostic & Remediation", desc: "Diagnose gaps, refine specs, remediate.", id: "sdr" },{ name: "Data-Centric Custom Agent Build", desc: "Greenfield agent + data infrastructure.", id: "cab" },{ name: "Managed Evaluation Service", desc: "Ongoing evaluation as a service.", id: "mes" },{ name: "Data-Centric Agent Pilot", desc: "Validate approach before full build.", id: "ap" },{ name: "Data-Centric Guardrail Development", desc: "Build safety & boundary layer.", id: "gd" }].map((it, i) => (
         <div key={i} style={{ flex: "1 1 130px", background: it.id === active ? "#1e293b" : "transparent", border: `1px solid ${it.id === active ? "#2563eb" : "#334155"}`, borderRadius: 8, padding: "12px 10px" }}>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, fontWeight: 600, color: it.id === active ? "#f8fafc" : "#64748b", marginBottom: 3 }}>{it.name}</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 10, color: it.id === active ? "#2563eb" : "#475569", lineHeight: 1.4 }}>{it.desc}</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 600, color: it.id === active ? "#f8fafc" : "#64748b", marginBottom: 3 }}>{it.name}</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, color: it.id === active ? "#2563eb" : "#475569", lineHeight: 1.4 }}>{it.desc}</div>
         </div>
       ))}
     </div>
@@ -271,10 +271,10 @@ const EngagementContinuum = ({ active }) => (
 const DPA_Client = () => (
   <div>
     <Hero title="Data Production Accelerator" subtitle="A fixed-scope sprint to produce production-grade datasets — evaluation data, fine-tuning training data, or RL preference data — built against your specifications by domain experts. Whether the expertise comes from your team, ours, or a blend of both, we provide the methodology, tooling, and calibration to make it production-grade." />
-    <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: 0 }}>You've defined what quality looks like and you know exactly what data you need. You need an expert team to produce it at scale — with the annotation rigor, domain credentialing, and calibration methodology to make it production-grade.</p></div>
+    <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: 0 }}>You've defined what quality looks like and you know exactly what data you need. You need an expert team to produce it at scale — with the annotation rigor, domain credentialing, and calibration methodology to make it production-grade.</p></div>
     <div style={{ marginBottom: 48 }}>
       <SectionLabel>Three modes, one methodology</SectionLabel>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>The methodology is the same — onboard specs, calibrate annotators, produce data at scale with quality controls. What differs is the output schema and what the data is for.</p>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>The methodology is the same — onboard specs, calibrate annotators, produce data at scale with quality controls. What differs is the output schema and what the data is for.</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {[{ mode: "Evaluation Data", color: "#0f172a", desc: "Ground truth datasets for measuring system quality. Structured labels, error tags, severity ratings, and justifications — built against your evaluation rubric.", ex: "Error-annotated outputs, pass/fail scoring, pairwise preferences, human-graded responses" },
           { mode: "Fine-tuning Training Data (SFT)", color: "#2563eb", desc: "Curated input/output pairs for supervised fine-tuning. Built against your quality specifications to ensure the training signal matches what you want the model to learn.", ex: "Gold-standard response pairs, corrected outputs, domain-specific instruction/completion sets, edge case libraries" },
@@ -282,17 +282,17 @@ const DPA_Client = () => (
         ].map((it, i) => (
           <div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "24px 24px 20px", position: "relative", overflow: "hidden" }}>
             <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: it.color }} />
-            <h3 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#0f172a", margin: "0 0 10px" }}>{it.mode}</h3>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.6, margin: "0 0 12px" }}>{it.desc}</p>
+            <h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 17, fontWeight: 600, color: "#0f172a", margin: "0 0 10px" }}>{it.mode}</h3>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.6, margin: "0 0 12px" }}>{it.desc}</p>
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Example outputs</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.5 }}>{it.ex}</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.5 }}>{it.ex}</div>
           </div>))}
       </div>
     </div>
     <div style={{ marginBottom: 48 }}><SectionLabel>Preconditions</SectionLabel>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         {[{ t: "Defined surface area", d: "You know which outputs to evaluate or train on, bounded to specific workflows or domains." },{ t: "Documented quality specifications", d: "You have an existing rubric, annotation guide, or scoring framework that defines what 'good' looks like." },{ t: "Representative input data available", d: "You can provide the raw inputs and system outputs that will form the corpus." }].map((it, i) => (
-          <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}><CheckIcon /><div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.t}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 560 }}>{it.d}</div></div></div>))}
+          <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}><CheckIcon /><div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.t}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 560 }}>{it.d}</div></div></div>))}
       </div>
     </div>
     <div style={{ marginBottom: 48 }}><SectionLabel>Approach</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -303,14 +303,14 @@ const DPA_Client = () => (
     <DeliverableBox items={["Production-grade dataset (eval, SFT, or RL preference)","Calibrated scoring rubric","Inter-annotator agreement metrics","Evaluator logic for automation","Quality distribution analytics","Annotation guide (refined)"]} />
     <div>
       <SectionLabel>Scope & investment</SectionLabel>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#64748b", maxWidth: 640, margin: "0 0 24px" }}>
         Data production scope is determined by two factors specific to the annotation work itself: how complex each annotation task is, and how much data you need at what level of quality assurance. These are independent — a small corpus with an extremely complex rubric can require as much investment as a large corpus with simple labels.
       </p>
 
       <div style={{ display: "flex", gap: 16, marginBottom: 24 }}>
         <div style={{ flex: 1, background: "#0f172a", borderRadius: 10, padding: "20px 18px" }}>
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>Annotation Complexity</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How hard is each individual annotation task?</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How hard is each individual annotation task?</div>
           {[
             { name: "Task Structure", spectrum: "Binary pass/fail → multi-dimension rubric with severity levels → comparative ranking with rationale" },
             { name: "Domain Credentialing", spectrum: "General annotators → trained specialists → board-certified / licensed professionals" },
@@ -320,15 +320,15 @@ const DPA_Client = () => (
             <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
               <span style={{ color: "#2563eb", fontSize: 10, marginTop: 4, flexShrink: 0 }}>●</span>
               <div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: "#f8fafc", marginBottom: 1 }}>{d.name}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: "#f8fafc", marginBottom: 1 }}>{d.name}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
               </div>
             </div>
           ))}
         </div>
         <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "20px 18px" }}>
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 12 }}>Production Scale</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How much data and how rigorous is quality assurance?</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5, marginBottom: 14 }}>How much data and how rigorous is quality assurance?</div>
           {[
             { name: "Corpus Size", spectrum: "50–100 examples → 200–500 → 500–2,000+" },
             { name: "Read Structure", spectrum: "Single read → double read with adjudication → triple read with arbitration" },
@@ -338,8 +338,8 @@ const DPA_Client = () => (
             <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
               <span style={{ color: "#2563eb", fontSize: 10, marginTop: 4, flexShrink: 0 }}>●</span>
               <div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: "#0f172a", marginBottom: 1 }}>{d.name}</div>
-                <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: "#0f172a", marginBottom: 1 }}>{d.name}</div>
+                <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, color: "#94a3b8", lineHeight: 1.4 }}>{d.spectrum}</div>
               </div>
             </div>
           ))}
@@ -367,7 +367,7 @@ const DPA_Client = () => (
                 </div>
                 {[0,1,2].map(ci => (
                   <div key={`c-${ri}-${ci}`} style={{ padding: "16px 10px", textAlign: "center", background: heatColors[ri+ci], borderRadius: 6, margin: 3 }}>
-                    <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 14, color: heatText[ri+ci] }}>{labels[ri][ci]}</span>
+                    <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: 14, color: heatText[ri+ci] }}>{labels[ri][ci]}</span>
                   </div>
                 ))}
               </>))}
@@ -380,15 +380,15 @@ const DPA_Client = () => (
         {[{l:"Targeted",c:"#059669"},{l:"Substantial",c:"#2563eb"},{l:"Comprehensive",c:"#d97706"},{l:"Transformative",c:"#dc2626"}].map((t,i) => (
           <div key={i} style={{ flex: 1, display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", background: `${t.c}10`, borderRadius: 6, border: `1px solid ${t.c}20` }}>
             <div style={{ width: 10, height: 10, borderRadius: "50%", background: t.c, flexShrink: 0 }} />
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, fontWeight: 600, color: t.c }}>{t.l}</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: t.c }}>{t.l}</div>
           </div>
         ))}
       </div>
 
-      <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.6, padding: "12px 16px", background: "#f1f5f9", borderRadius: 8, border: "1px solid #e2e8f0" }}>
+      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.6, padding: "12px 16px", background: "#f1f5f9", borderRadius: 8, border: "1px solid #e2e8f0" }}>
         <strong style={{ color: "#475569" }}>Key insight:</strong> A small corpus with high annotation complexity — such as 100 clinical notes requiring physician annotators spending 60 minutes per read across a 9-category error taxonomy — can require as much or more investment than a large corpus of simple binary labels. The annotation work scales with rubric complexity and credentialing requirements, not just volume.
       </div>
-      <div style={{ marginTop: 16, fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.6, fontStyle: "italic" }}>First evaluation results available within the first calibration sprint, regardless of engagement size.</div>
+      <div style={{ marginTop: 16, fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#94a3b8", lineHeight: 1.6, fontStyle: "italic" }}>First evaluation results available within the first calibration sprint, regardless of engagement size.</div>
     </div>
   </div>
 );
@@ -396,7 +396,7 @@ const DPA_Client = () => (
 const DPA_Internal = () => (
   <div>
     <InternalHero badge="Data Production Accelerator — Operating Guide" title="Qualification, Modes & Expansion Signals" />
-    <div style={{ marginBottom: 40 }}><SectionLabel>Hard Gates — All Must Be True</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>If any fail, route to SD&R.</p>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Hard Gates — All Must Be True</SectionLabel><p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>If any fail, route to SD&R.</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <GateCard gate="Spec Maturity" pass="Written annotation guide or rubric with defined error types, severity levels, scoring logic." fail="Quality goals described verbally. No documented rubric." failLabel="Route to SD&R" />
         <GateCard gate="Scope Boundedness" pass="Specific output type, input chain, and domain. Client can name the surface area." fail="Broad 'evaluate our AI' ask across multiple workflows." failLabel="Route to SD&R" />
@@ -408,12 +408,12 @@ const DPA_Internal = () => (
         {[{ mode: "Evaluation Data", notes: "Most common. Output: per-example labels, error tags, severity scores. Calibration is critical.", color: "#0f172a" },
           { mode: "SFT Training Data", notes: "Output: input/output pairs. Key risk: client may not have clear specs for ideal outputs — if that stalls, convert to SD&R.", color: "#2563eb" },
           { mode: "RL Preference Data", notes: "Output: ranked pairs with rationale. Requires annotators who can evaluate comparative quality. Often needs more senior annotators.", color: "#059669" }
-        ].map((it, i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: it.color, marginBottom: 6 }}>{it.mode}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.notes}</div></div>))}
+        ].map((it, i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: it.color, marginBottom: 6 }}>{it.mode}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.notes}</div></div>))}
       </div>
     </div>
     <div style={{ marginBottom: 40 }}><SectionLabel>Ideal Client Profile</SectionLabel><ProfileBox items={[{ label: "Primary", text: "Vertical AI companies with mature product teams needing scaled credentialed annotation. They may supply their own domain experts or need us to source them." },{ label: "Secondary", text: "Enterprise teams with specs but lacking methodology and tooling for annotation at scale. Often have internal SMEs available but need calibration and quality infrastructure." },{ label: "Emerging", text: "ML teams with RLHF/DPO pipelines needing domain-expert preference data. Training infrastructure exists; human judgment workforce does not." }]} /></div>
     <div style={{ marginBottom: 40 }}><SectionLabel>Expansion Signals</SectionLabel><FlagList items={["Inter-annotator agreement below thresholds on >2 categories — spec is ambiguous.","Client asks us to define the rubric. That's discovery, not production.","For SFT: can't define ideal outputs. Training data without spec is noise.","For RL: hasn't defined preference dimensions. 'Which is better?' requires better at what."]} /></div>
-    <div style={{ marginBottom: 40 }}><SectionLabel>Scoping & Staffing</SectionLabel><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>{[{ label: "Duration", value: "3–4 weeks" },{ label: "Snorkel team", value: "1 PM + calibration lead" },{ label: "Domain experts", value: "Client's own, Snorkel-sourced, or blended" },{ label: "First deliverable", value: "Calibration report, Week 1" },{ label: "Min corpus", value: "~100 examples (triple-read)" },{ label: "Credentials", value: "Domain-specific as required" }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "14px 18px" }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>{it.label}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#0f172a", fontWeight: 500 }}>{it.value}</div></div>))}</div></div>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Scoping & Staffing</SectionLabel><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>{[{ label: "Duration", value: "3–4 weeks" },{ label: "Snorkel team", value: "1 PM + calibration lead" },{ label: "Domain experts", value: "Client's own, Snorkel-sourced, or blended" },{ label: "First deliverable", value: "Calibration report, Week 1" },{ label: "Min corpus", value: "~100 examples (triple-read)" },{ label: "Credentials", value: "Domain-specific as required" }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "14px 18px" }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>{it.label}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#0f172a", fontWeight: 500 }}>{it.value}</div></div>))}</div></div>
     <EngagementContinuum active="dpa" />
   </div>
 );
@@ -459,7 +459,7 @@ const GD_Client = () => (
 const GD_Internal = () => (
   <div>
     <InternalHero badge="Data-Centric Guardrail Development — Operating Guide" title="Qualification, Scoping & Common Findings" />
-    <div style={{ marginBottom: 40 }}><SectionLabel>Qualification — All Three Must Be True</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>If any fail, route to SD&R.</p>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Qualification — All Three Must Be True</SectionLabel><p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>If any fail, route to SD&R.</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <GateCard gate="Core Agent Works" pass="Agent performs well on primary task. Issues are specifically boundary enforcement." fail="Broad quality problems beyond guardrails." failLabel="Route to SD&R" />
         <GateCard gate="Boundary Requirements Exist" pass="Client can articulate what agent shouldn't do. Compliance/legal has requirements." fail="No sense of what boundaries are needed." failLabel="Route to SD&R" />
@@ -490,14 +490,14 @@ const SDR_Client = () => (
     <Hero breakTitle="Data-Centric System<br/>Diagnostic &amp; Remediation" title="Data-Centric System Diagnostic & Remediation" subtitle="Your AI system is built. It's not performing where it needs to be — or you can't prove that it is. We diagnose the data, evaluation, and specification gaps holding it back, then build the infrastructure to close them." />
     <div style={{ marginBottom: 48 }}><SectionLabel>When this is right for you</SectionLabel><BulletList items={["Your system is underperforming but you're unsure whether the problem is the model, the data, the specs, or the architecture.","The business problem your agent solves — or its scope and boundaries — may not be crisply defined.","You lack systematic evaluation infrastructure.","You have evaluation results but no clear path from diagnosis to improvement.","Your specifications are incomplete, undocumented, or produce inconsistent judgments.","You suspect architecture (single agent, model selection, RAG pipeline) is limiting quality."]} /></div>
     <div style={{ marginBottom: 48 }}><SectionLabel>What we assess</SectionLabel>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: "0 0 24px" }}>Before evaluating any technical dimension, we validate the foundational question: is the business problem clearly defined?</p>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: "0 0 24px" }}>Before evaluating any technical dimension, we validate the foundational question: is the business problem clearly defined?</p>
       <div style={{ background: "#0f172a", borderRadius: 10, padding: "24px 24px 20px", marginBottom: 24, position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#2563eb" }} />
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}><span style={{ fontSize: 20 }}>◉</span><h3 style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, fontWeight: 400, color: "#f8fafc", margin: 0 }}>Business Problem & Agent Scope</h3></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}><span style={{ fontSize: 20 }}>◉</span><h3 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 17, fontWeight: 600, color: "#f8fafc", margin: 0 }}>Business Problem & Agent Scope</h3></div>
         <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: "#2563eb", textTransform: "uppercase", marginBottom: 10 }}>Foundational — assessed first</div>
-        {["Business problem clarity and measurable success criteria","Agent scope and boundaries: what it does and where it stops","Stakeholder alignment across product, engineering, domain, compliance","User interaction model and boundary enforcement"].map((it,i) => (<div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 6 }}><span style={{ color: "#2563eb", fontSize: 12, marginTop: 3, flexShrink: 0 }}>●</span><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#cbd5e1", lineHeight: 1.55 }}>{it}</span></div>))}
+        {["Business problem clarity and measurable success criteria","Agent scope and boundaries: what it does and where it stops","Stakeholder alignment across product, engineering, domain, compliance","User interaction model and boundary enforcement"].map((it,i) => (<div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 6 }}><span style={{ color: "#2563eb", fontSize: 12, marginTop: 3, flexShrink: 0 }}>●</span><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#cbd5e1", lineHeight: 1.55 }}>{it}</span></div>))}
       </div>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#94a3b8", margin: "0 0 24px", fontStyle: "italic" }}>With the business problem validated, we assess six technical dimensions.</p>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#94a3b8", margin: "0 0 24px", fontStyle: "italic" }}>With the business problem validated, we assess six technical dimensions.</p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
         <DimCard icon="◇" title="System Architecture" color="#0f172a" subtitle="Is the system designed to succeed?" items={["Single-agent vs. multi-agent design","Orchestration and routing quality","Model selection vs. task requirements"]} />
         <DimCard icon="◈" title="Model & Infrastructure" color="#2563eb" subtitle="Constraints limiting improvement?" items={["Hosted LLM dependency vs. open-weight","Prompt engineering ceiling","Fine-tuning readiness"]} />
@@ -507,9 +507,9 @@ const SDR_Client = () => (
         <DimCard icon="▤" title="Data & Feedback Loops" color="#dc2626" subtitle="Is the system learning?" items={["Training data quality and provenance","Feedback collection","Data flywheel maturity"]} />
       </div>
     </div>
-    <div style={{ marginBottom: 48 }}><SectionLabel>Remediation workstreams</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: "0 0 20px" }}>Based on findings, remediation may include any combination. You only pay for what your system needs.</p>
+    <div style={{ marginBottom: 48 }}><SectionLabel>Remediation workstreams</SectionLabel><p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, lineHeight: 1.7, color: "#475569", maxWidth: 640, margin: "0 0 20px" }}>Based on findings, remediation may include any combination. You only pay for what your system needs.</p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
-        {[{ n: "Specification Development", d: "Quality criteria, error taxonomies, rubrics" },{ n: "Evaluator Build", d: "Automated, human, or hybrid evaluators" },{ n: "Evaluation Data Production", d: "Ground truth datasets" },{ n: "RAG Pipeline Optimization", d: "Chunking, embeddings, retrieval quality" },{ n: "Prompt Engineering", d: "Systematic prompt refinement" },{ n: "Model Selection Analysis", d: "Benchmarking against your criteria" },{ n: "Training Data Curation", d: "SFT and RL preference data" },{ n: "Feedback Loop Design", d: "Production signal collection" },{ n: "Architecture Recommendations", d: "Agent topology and orchestration guidance" }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "12px 14px" }}><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.n}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.4 }}>{it.d}</div></div>))}
+        {[{ n: "Specification Development", d: "Quality criteria, error taxonomies, rubrics" },{ n: "Evaluator Build", d: "Automated, human, or hybrid evaluators" },{ n: "Evaluation Data Production", d: "Ground truth datasets" },{ n: "RAG Pipeline Optimization", d: "Chunking, embeddings, retrieval quality" },{ n: "Prompt Engineering", d: "Systematic prompt refinement" },{ n: "Model Selection Analysis", d: "Benchmarking against your criteria" },{ n: "Training Data Curation", d: "SFT and RL preference data" },{ n: "Feedback Loop Design", d: "Production signal collection" },{ n: "Architecture Recommendations", d: "Agent topology and orchestration guidance" }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "12px 14px" }}><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.n}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.4 }}>{it.d}</div></div>))}
       </div>
     </div>
     <div style={{ marginBottom: 48 }}><SectionLabel>Approach</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -539,8 +539,8 @@ const SDR_Internal = () => (
   <div>
     <InternalHero badge="Data-Centric System Diagnostic & Remediation — Operating Guide" title="Scoping, Qualification & Common Findings" />
     <div style={{ marginBottom: 40 }}><SectionLabel>When to Route Here</SectionLabel>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>Default for any deployed system that doesn't qualify for DPA. Route proactively when:</p>
-      {["Can't articulate what agent should do or where its boundaries are.","Can describe problems but can't isolate root causes.","No written specs or rubrics. Quality is tribal knowledge.","Suspects architectural issues — hosted LLM ceiling, single agent doing multi-agent work.","Has eval results they don't trust or can't act on.","RAG pipeline is suspected bottleneck but retrieval quality isn't instrumented."].map((it,i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 10 }}><WarnIcon /><span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>Default for any deployed system that doesn't qualify for DPA. Route proactively when:</p>
+      {["Can't articulate what agent should do or where its boundaries are.","Can describe problems but can't isolate root causes.","No written specs or rubrics. Quality is tribal knowledge.","Suspects architectural issues — hosted LLM ceiling, single agent doing multi-agent work.","Has eval results they don't trust or can't act on.","RAG pipeline is suspected bottleneck but retrieval quality isn't instrumented."].map((it,i) => (<div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 10 }}><WarnIcon /><span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it}</span></div>))}
     </div>
     <div style={{ marginBottom: 40 }}><SectionLabel>Common Findings</SectionLabel>
       <FindingCard category="Business Problem & Agent Scope" color="#2563eb" findings={[{ finding: "No documented agent scope", implication: "Nobody has written what agent should/shouldn't do. Every quality issue traces here." },{ finding: "Problem at wrong altitude", implication: "'AI assistant for customer service' without task decomposition. Does many things poorly." },{ finding: "Stakeholder misalignment on purpose", implication: "Product wants resolution, domain wants accuracy, compliance wants safety. Conflicting objectives." }]} />
@@ -575,7 +575,7 @@ const CAB_Client = () => (
       {[{ n: "1", t: "Evaluation before architecture", d: "Define 'good' and how to measure it before writing agent code." },{ n: "2", t: "Data infrastructure is the product", d: "Retrieval, training data, feedback loops, and eval datasets are first-class components." },{ n: "3", t: "Architecture follows task complexity", d: "Match architecture to actual decomposition required — validated empirically." },{ n: "4", t: "Built to improve, not just to ship", d: "Production signals feed evaluation, evaluation informs data curation, data improves the model." }].map((p,i) => (
         <div key={i} style={{ display: "flex", gap: 16, alignItems: "flex-start", marginBottom: 20 }}>
           <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "'IBM Plex Mono', monospace", fontSize: 14, color: "#f8fafc", fontWeight: 600 }}>{p.n}</div>
-          <div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{p.t}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 580 }}>{p.d}</div></div>
+          <div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{p.t}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 580 }}>{p.d}</div></div>
         </div>))}
     </div>
     <div style={{ marginBottom: 48 }}><SectionLabel>What we build</SectionLabel><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
@@ -613,7 +613,7 @@ const CAB_Internal = () => (
   <div>
     <InternalHero badge="Data-Centric Custom Agent Build — Operating Guide" title="Architecture Patterns, Decision Points & Delivery" />
     <div style={{ marginBottom: 40 }}><SectionLabel>Entry Paths</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-      {[{ path: "Greenfield", color: "#0f172a", desc: "Use case, no system. Buying design + build.", signal: "RFP says 'build AI for X.'" },{ path: "SD&R Conversion", color: "#d97706", desc: "Diagnostic says rebuild. Phase 1 becomes design input.", signal: "SD&R report recommends rebuild." },{ path: "Competitive Displacement", color: "#dc2626", desc: "Another vendor's system failed. Risk: expectations anchored to old timeline.", signal: "Frustration with existing system." }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: it.color, marginBottom: 6 }}>{it.path}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 6 }}>{it.desc}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8" }}><strong style={{ color: "#94a3b8" }}>Signal:</strong> {it.signal}</div></div>))}
+      {[{ path: "Greenfield", color: "#0f172a", desc: "Use case, no system. Buying design + build.", signal: "RFP says 'build AI for X.'" },{ path: "SD&R Conversion", color: "#d97706", desc: "Diagnostic says rebuild. Phase 1 becomes design input.", signal: "SD&R report recommends rebuild." },{ path: "Competitive Displacement", color: "#dc2626", desc: "Another vendor's system failed. Risk: expectations anchored to old timeline.", signal: "Frustration with existing system." }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: it.color, marginBottom: 6 }}>{it.path}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 6 }}>{it.desc}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8" }}><strong style={{ color: "#94a3b8" }}>Signal:</strong> {it.signal}</div></div>))}
     </div></div>
     <div style={{ marginBottom: 40 }}><SectionLabel>Architecture Patterns</SectionLabel>
       {[{ p: "Single Agent + RAG", w: "Single-domain Q&A, summarization.", c: "Standard", t: "10–12 wks", team: "1 Lead, 1 DS, Annotation", color: "#059669" },
@@ -623,17 +623,17 @@ const CAB_Internal = () => (
       ].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 24, marginBottom: 16, position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: it.color }} />
         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
-          <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 20, color: "#0f172a" }}>{it.p}</div>
+          <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 20, color: "#0f172a" }}>{it.p}</div>
           <div style={{ display: "flex", gap: 8 }}><span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: it.color, background: `${it.color}15`, padding: "3px 8px", borderRadius: 4 }}>{it.c}</span><span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", background: "#f8fafc", padding: "3px 8px", borderRadius: 4 }}>{it.t}</span></div>
         </div>
-        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 8 }}>{it.w}</div>
-        <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 8, fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8" }}>{it.team}</div>
+        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 8 }}>{it.w}</div>
+        <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 8, fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8" }}>{it.team}</div>
       </div>))}
     </div>
     <div style={{ marginBottom: 40 }}><SectionLabel>Critical Decision Points</SectionLabel><div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
       {[{ when: "Wk 3", d: "Spec sign-off gate", desc: "Must approve specs before architecture. Common stall: alignment.", color: "#0f172a" },{ when: "Wk 4", d: "Model selection lock", desc: "Changing after cascades through prompt, eval, cost.", color: "#2563eb" },{ when: "Wk 5", d: "Build vs. fine-tune (SFT/RL)", desc: "Adds 3–5 weeks and training data workstream.", color: "#d97706" },{ when: "Wk 7", d: "Architecture validation", desc: "First full eval. Last point for architectural changes.", color: "#dc2626" },{ when: "Wk 13", d: "Production readiness gate", desc: "Must pass Phase 1 thresholds. Don't deploy below the bar.", color: "#7c3aed" }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}>
         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: it.color }}>{it.d}</div><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8" }}>{it.when}</div></div>
-        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.desc}</div></div>))}
+        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.desc}</div></div>))}
     </div></div>
     <div style={{ marginBottom: 40 }}><SectionLabel>Scope Estimation</SectionLabel><div style={{ display: "flex", gap: 16 }}>
       <ScopeTier size="Targeted" weeks="8–12 wks" color="#059669" desc="Single agent + RAG, single-turn, read-only, low-stakes, general domain." team="1 Lead, 1 DS, Annotation" acv="$$" />
@@ -664,8 +664,8 @@ const MES_Client = () => (
         {[{ t: "Recurring Evaluation Cycles", d: "Scheduled runs against your specs — new production samples, updated test suites, regression testing." },{ t: "Annotator Calibration & Management", d: "We maintain a calibrated, domain-credentialed evaluation team — your internal experts, our annotators, or a blended model. Ongoing calibration ensures consistency as specifications evolve." },{ t: "Specification Maintenance", d: "Update criteria, taxonomies, and frameworks as your agent evolves." },{ t: "Evaluator Maintenance", d: "Maintain, recalibrate, and extend your evaluator suite." },{ t: "Guardrail Re-testing", d: "Periodic adversarial testing with new attack vectors." },{ t: "Reporting & Trend Analysis", d: "Per-cycle reports, regression detection, improvement tracking, quality dashboards." }].map((it,i) => (
           <div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: "20px 20px 16px", position: "relative", overflow: "hidden" }}>
             <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#0f172a" }} />
-            <h3 style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", margin: "0 0 8px" }}>{it.t}</h3>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#64748b", lineHeight: 1.55, margin: 0 }}>{it.d}</p>
+            <h3 style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", margin: "0 0 8px" }}>{it.t}</h3>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#64748b", lineHeight: 1.55, margin: 0 }}>{it.d}</p>
           </div>))}
       </div>
     </div>
@@ -673,15 +673,15 @@ const MES_Client = () => (
       <div style={{ display: "flex", gap: 16 }}>
         {[{ c: "Weekly", f: "High-velocity teams shipping weekly.", inc: "Weekly eval, weekly report, ongoing annotator team, monthly spec review" },{ c: "Monthly", f: "Most common. Monthly releases with pre/post-deployment eval.", inc: "Monthly eval cycle, trend report, annotator retainer, quarterly spec review" },{ c: "Quarterly", f: "Stable systems. Compliance-driven audit cycles.", inc: "Quarterly sweep, comprehensive report, calibration refresh, annual spec review" }].map((it,i) => (
           <div key={i} style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: 20 }}>
-            <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 22, color: "#0f172a", marginBottom: 8 }}>{it.c}</div>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#64748b", lineHeight: 1.6, margin: "0 0 12px" }}>{it.f}</p>
-            <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 10 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Includes</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>{it.inc}</div></div>
+            <div style={{ fontFamily: "'Poppins', sans-serif", fontSize: 22, color: "#0f172a", marginBottom: 8 }}>{it.c}</div>
+            <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#64748b", lineHeight: 1.6, margin: "0 0 12px" }}>{it.f}</p>
+            <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: 10 }}><div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Includes</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>{it.inc}</div></div>
           </div>))}
       </div>
     </div>
     <div style={{ marginBottom: 48 }}><SectionLabel>Preconditions</SectionLabel>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        {[{ t: "Evaluation infrastructure exists", d: "Specifications, evaluators, and quality bar — from a prior engagement or internal effort." },{ t: "System is in production", d: "Agent is deployed and generating outputs that need ongoing evaluation." },{ t: "Change velocity warrants recurring evaluation", d: "System evolves frequently enough that point-in-time evaluation becomes stale." }].map((it,i) => (<div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}><CheckIcon /><div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.t}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 560 }}>{it.d}</div></div></div>))}
+        {[{ t: "Evaluation infrastructure exists", d: "Specifications, evaluators, and quality bar — from a prior engagement or internal effort." },{ t: "System is in production", d: "Agent is deployed and generating outputs that need ongoing evaluation." },{ t: "Change velocity warrants recurring evaluation", d: "System evolves frequently enough that point-in-time evaluation becomes stale." }].map((it,i) => (<div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}><CheckIcon /><div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 600, color: "#0f172a", marginBottom: 4 }}>{it.t}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#64748b", lineHeight: 1.6, maxWidth: 560 }}>{it.d}</div></div></div>))}
       </div>
     </div>
     <DeliverableBox items={["Recurring evaluation datasets — cumulative, growing with each cycle as your system evolves","Per-cycle performance reports with trend analysis","Regression detection and improvement tracking","Calibrated evaluation team (your experts, ours, or blended)","Specification maintenance & updates","Evaluator suite maintenance","Guardrail re-testing (periodic)","Quality dashboards & monitoring"]} />
@@ -705,7 +705,7 @@ const MES_Client = () => (
 const MES_Internal = () => (
   <div>
     <InternalHero badge="Managed Evaluation Service — Operating Guide" title="Qualification, Commercial Model & Operations" />
-    <div style={{ marginBottom: 40 }}><SectionLabel>Entry Requirements</SectionLabel><p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>This is a service, not a project. Client must have evaluation infrastructure.</p>
+    <div style={{ marginBottom: 40 }}><SectionLabel>Entry Requirements</SectionLabel><p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>This is a service, not a project. Client must have evaluation infrastructure.</p>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <GateCard gate="Eval Infrastructure Exists" pass="Documented specs, evaluators, quality bar. We can onboard." fail="No specs, no evaluators. Need SD&R or DPA first." failLabel="Route to SD&R/DPA" />
         <GateCard gate="Recurring Need" pass="System changes frequently. Clear release or compliance cadence." fail="Stable system, infrequent updates. One-time DPA is better." failLabel="Route to DPA" />
@@ -715,7 +715,7 @@ const MES_Internal = () => (
     <div style={{ marginBottom: 40 }}><SectionLabel>Primary Entry Path</SectionLabel><ProfileBox items={[{ label: "Conversion (~80%)", text: "From completed DPA, SD&R, or Custom Agent Build. We built the infrastructure; now they want us to operate it." },{ label: "Net-new (rare)", text: "Built eval internally, wants to outsource operations. Higher onboarding cost." }]} /></div>
     <div style={{ marginBottom: 40 }}><SectionLabel>Commercial Model</SectionLabel>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {[{ n: "Recurring revenue", d: "Monthly or quarterly retainer. Annual contracts with auto-renewal." },{ n: "Scope-based tiers", d: "Price by volume, credential requirements, cadence, and evaluation dimensions." },{ n: "Spec maintenance included", d: "Minor updates in retainer. Major rewrites scoped as change orders." },{ n: "Dedicated annotator team", d: "Named, calibrated team — client's own experts, our annotators, or a blended model. Key differentiator is consistency across cycles from reviewers who understand the domain." }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "14px 18px" }}><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 3 }}>{it.n}</div><div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>{it.d}</div></div>))}
+        {[{ n: "Recurring revenue", d: "Monthly or quarterly retainer. Annual contracts with auto-renewal." },{ n: "Scope-based tiers", d: "Price by volume, credential requirements, cadence, and evaluation dimensions." },{ n: "Spec maintenance included", d: "Minor updates in retainer. Major rewrites scoped as change orders." },{ n: "Dedicated annotator team", d: "Named, calibrated team — client's own experts, our annotators, or a blended model. Key differentiator is consistency across cycles from reviewers who understand the domain." }].map((it,i) => (<div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "14px 18px" }}><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 600, color: "#0f172a", marginBottom: 3 }}>{it.n}</div><div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>{it.d}</div></div>))}
       </div>
     </div>
     <div style={{ marginBottom: 40 }}><SectionLabel>Conversion Patterns</SectionLabel>
@@ -751,7 +751,7 @@ const AP_Client = () => (
           {["Build a throwaway demo on a narrow slice", "Success = 'it looked good in the meeting'", "No evaluation framework — quality is subjective", "Specs aren't written — nobody defined 'good'", "Nothing carries forward to production", "If it fails, you don't know why"].map((it, i) => (
             <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 6 }}>
               <XIcon />
-              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5 }}>{it}</span>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", lineHeight: 1.5 }}>{it}</span>
             </div>
           ))}
         </div>
@@ -760,7 +760,7 @@ const AP_Client = () => (
           {["Build specifications and evaluation before the prototype", "Success = quantified performance against your quality bar", "Evaluation framework measures what matters to your business", "Specs define 'good' — agreed upon by stakeholders before building", "Specs, evaluators, datasets, and architecture all carry forward 100%", "If it falls short, the evaluation tells you exactly where and why"].map((it, i) => (
             <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 6 }}>
               <CheckIcon />
-              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{it}</span>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#cbd5e1", lineHeight: 1.5 }}>{it}</span>
             </div>
           ))}
         </div>
@@ -802,8 +802,8 @@ const AP_Client = () => (
           { outcome: "Prototype reveals the approach isn't viable", desc: "The evaluation results show fundamental issues — the architecture can't achieve the quality targets, the model can't handle the task complexity, or the specifications reveal the problem is harder than anticipated. This is a valuable outcome — you've avoided a failed production build.", color: "#dc2626", next: "→ Pivot architecture, or apply learnings to alternative approach" },
         ].map((it, i) => (
           <div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, fontWeight: 600, color: "#0f172a", marginBottom: 6 }}>{it.outcome}</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 8 }}>{it.desc}</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, color: "#0f172a", marginBottom: 6 }}>{it.outcome}</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 8 }}>{it.desc}</div>
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, color: it.color }}>{it.next}</div>
           </div>
         ))}
@@ -843,30 +843,30 @@ const AP_Internal = () => (
 
     <div style={{ marginBottom: 40 }}>
       <SectionLabel>Commercial Positioning — Two Modes</SectionLabel>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>
         The Agent Pilot can be sold two ways depending on the buyer's budget authority and procurement constraints. Both use identical methodology and deliverables.
       </p>
       <div style={{ display: "flex", gap: 16 }}>
         <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 20, position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#059669" }} />
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: "#059669", textTransform: "uppercase", marginBottom: 8 }}>Mode A — Standalone Pilot</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 10 }}>Separate SOW for the pilot only. Client commits to the pilot, then makes a second purchase decision for the production build based on results. Two contracts, two approvals.</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 10 }}>Separate SOW for the pilot only. Client commits to the pilot, then makes a second purchase decision for the production build based on results. Two contracts, two approvals.</div>
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Best for</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>Buyers without budget authority for the full build. Enterprise procurement that requires phase-gated approval. Competitive evaluations where the client is piloting with multiple vendors.</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>Buyers without budget authority for the full build. Enterprise procurement that requires phase-gated approval. Competitive evaluations where the client is piloting with multiple vendors.</div>
         </div>
         <div style={{ flex: 1, background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 20, position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "#2563eb" }} />
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: "#2563eb", textTransform: "uppercase", marginBottom: 8 }}>Mode B — Phase 1 of Custom Agent Build</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 10 }}>Single SOW for the full Custom Agent Build with a contractual go/no-go checkpoint after the pilot phase. Client commits to the full engagement but has a defined exit point. One contract, one approval, built-in off-ramp.</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6, marginBottom: 10 }}>Single SOW for the full Custom Agent Build with a contractual go/no-go checkpoint after the pilot phase. Client commits to the full engagement but has a defined exit point. One contract, one approval, built-in off-ramp.</div>
           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Best for</div>
-          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>Buyers with budget authority who want de-risking without the re-sell gap. Avoids the sales cycle between pilot completion and production start. Commercially stronger — higher initial ACV, lower churn risk.</div>
+          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5 }}>Buyers with budget authority who want de-risking without the re-sell gap. Avoids the sales cycle between pilot completion and production start. Commercially stronger — higher initial ACV, lower churn risk.</div>
         </div>
       </div>
     </div>
 
     <div style={{ marginBottom: 40 }}>
       <SectionLabel>Conversion Mechanics — Pilot to Production</SectionLabel>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
+      <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
         Pilot conversion should be evaluation-based, not vibes-based. Define the go/no-go criteria in the SOW before the pilot begins.
       </p>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -878,7 +878,7 @@ const AP_Internal = () => (
         ].map((it, i) => (
           <div key={i} style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 8, padding: "16px 20px", borderLeft: `4px solid ${it.color}` }}>
             <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 11, letterSpacing: 1, color: it.color, marginBottom: 6 }}>{it.gate}</div>
-            <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.desc}</div>
+            <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.desc}</div>
           </div>
         ))}
       </div>
@@ -896,7 +896,7 @@ const AP_Internal = () => (
         ].map((it, i) => (
           <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
             {it.icon}
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.text}</span>
+            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#475569", lineHeight: 1.6 }}>{it.text}</span>
           </div>
         ))}
       </div>
@@ -905,7 +905,7 @@ const AP_Internal = () => (
     <div style={{ marginBottom: 40 }}>
       <SectionLabel>What the Pilot Scopes Down vs. Production</SectionLabel>
       <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'DM Sans', sans-serif", fontSize: 12 }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'Inter', sans-serif", fontSize: 12 }}>
           <thead><tr>
             <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "2px solid #0f172a", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#94a3b8", textTransform: "uppercase" }}>Dimension</th>
             <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "2px solid #2563eb", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#2563eb" }}>Pilot</th>
@@ -941,7 +941,7 @@ const AP_Internal = () => (
         <ScopeTier size="Substantial" weeks="6–8 wks" color="#2563eb" desc="Moderate use case, multi-turn or tool use, specialized domain. Model benchmarking needed. Stakeholder alignment across 2 teams." team="1 Lead, 1 DS, SMEs, Annotation" />
         <ScopeTier size="Comprehensive" weeks="8–12 wks" color="#d97706" desc="Complex use case, safety-critical, read-write to systems of record. Multiple model candidates. Multi-stakeholder alignment. Credentialed evaluators." team="1 Lead, 1–2 DS, Architect, SMEs, Annotation" />
       </div>
-      <div style={{ marginTop: 12, fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#94a3b8", fontStyle: "italic" }}>
+      <div style={{ marginTop: 12, fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#94a3b8", fontStyle: "italic" }}>
         Note: Transformative-scale pilots are rare — if the scope warrants that level of investment, it's usually better to sell the full Custom Agent Build with a contractual go/no-go checkpoint (Mode B).
       </div>
     </div>
@@ -1056,7 +1056,7 @@ const SizingGuide = () => {
     <div style={{ marginBottom: 24 }}>
       <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1.5, color: accentColor, textTransform: "uppercase", marginBottom: 12 }}>{label}</div>
       <div style={{ overflowX: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'DM Sans', sans-serif", fontSize: 12 }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'Inter', sans-serif", fontSize: 12 }}>
           <thead><tr>
             <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: `2px solid ${accentColor}`, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#94a3b8", textTransform: "uppercase" }}>Dimension</th>
             {["Lower", "Moderate", "Higher", "Highest"].map(h => (
@@ -1086,22 +1086,22 @@ const SizingGuide = () => {
       <div style={{ marginBottom: 40 }}>
         <SectionLabel>The data-centric sizing thesis</SectionLabel>
         <div style={{ background: "#0f172a", borderRadius: 10, padding: 24, marginBottom: 24 }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#e2e8f0", lineHeight: 1.7, margin: "0 0 12px" }}>
+          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#e2e8f0", lineHeight: 1.7, margin: "0 0 12px" }}>
             Engagement size is driven by two independent axes: <strong style={{ color: "#f8fafc" }}>data complexity</strong> and <strong style={{ color: "#f8fafc" }}>system complexity</strong>. A simple system with high data complexity — such as a single agent writing to an EHR in a safety-critical workflow — can require as much investment as an architecturally complex multi-agent system with low-stakes outputs.
           </p>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#94a3b8", lineHeight: 1.7, margin: 0 }}>
+          <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#94a3b8", lineHeight: 1.7, margin: 0 }}>
             Data complexity is often the dominant driver because it determines how much evaluation data you need, how hard the specifications are to write, how difficult calibration is, and how rigorous the remediation must be. This is why we lead with the data axis — it's where most of the effort, risk, and value lives.
           </p>
         </div>
 
         <SectionLabel>Axis 1 — Data complexity</SectionLabel>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
           How much data work does this system require to perform well? Four dimensions determine this.
         </p>
         {renderDriverTable(dataDrivers, "Data complexity dimensions", "#2563eb")}
 
         <SectionLabel>Axis 2 — System complexity</SectionLabel>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
           How architecturally complex is the system? This is the traditional sizing axis — it matters, but it's not the only driver.
         </p>
         {renderDriverTable(systemDrivers, "System complexity dimensions", "#475569")}
@@ -1109,7 +1109,7 @@ const SizingGuide = () => {
 
       <div style={{ marginBottom: 40 }}>
         <SectionLabel>How the axes combine</SectionLabel>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 16 }}>
           The t-shirt size is the combination. Neither axis alone determines the size — a deal can be in the top-right (both high) or off-diagonal (one high, one low). The off-diagonal cases are where teams most often mis-scope, because they size only on architecture and miss the data work.
         </p>
         <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: 10, padding: 24 }}>
@@ -1125,7 +1125,7 @@ const SizingGuide = () => {
                 const SC = { S: "#059669", M: "#2563eb", L: "#d97706", X: "#dc2626" };
                 return (
                   <div key={`c-${ri}-${ci}`} style={{ padding: "12px", textAlign: "center", borderLeft: "1px solid #e2e8f0", borderTop: ri > 0 ? "1px solid #e2e8f0" : "none", background: ri === ci ? "#f1f5f9" : "transparent" }}>
-                    <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 13, fontWeight: 400, color: SIZE_COLORS[primary] || "#dc2626" }}>{cell}</span>
+                    <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: 13, fontWeight: 400, color: SIZE_COLORS[primary] || "#dc2626" }}>{cell}</span>
                   </div>
                 );
               })}
@@ -1134,11 +1134,11 @@ const SizingGuide = () => {
           <div style={{ display: "flex", gap: 16 }}>
             <div style={{ flex: 1, background: "#f1f5f9", borderRadius: 6, padding: "10px 12px", border: "1px solid #e2e8f0" }}>
               <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#dc2626", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Common mis-scope</div>
-              <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>Simple architecture + safety-critical read-write workflow + highly specialized domain. Teams scope as S/M based on architecture alone. Actual data work is L/XL.</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>Simple architecture + safety-critical read-write workflow + highly specialized domain. Teams scope as S/M based on architecture alone. Actual data work is L/XL.</div>
             </div>
             <div style={{ flex: 1, background: "#f1f5f9", borderRadius: 6, padding: "10px 12px", border: "1px solid #e2e8f0" }}>
               <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#059669", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Correct scope</div>
-              <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>Complex multi-agent architecture + low-stakes single-turn Q&A + general domain. Teams over-scope as L/XL based on architecture. Actual data work is S/M.</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.5 }}>Complex multi-agent architecture + low-stakes single-turn Q&A + general domain. Teams over-scope as L/XL based on architecture. Actual data work is S/M.</div>
             </div>
           </div>
         </div>
@@ -1146,7 +1146,7 @@ const SizingGuide = () => {
 
       <div style={{ marginBottom: 40 }}>
         <SectionLabel>Sizing by engagement — click to expand</SectionLabel>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>
+        <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: "#475569", lineHeight: 1.7, marginBottom: 20 }}>
           Each engagement type has representative deal profiles at every size. Use these for pattern matching during qualification — find the deal that looks most like yours.
         </p>
 
@@ -1159,7 +1159,7 @@ const SizingGuide = () => {
                 border: "1px solid #e2e8f0", borderRadius: selectedEng === engId ? "10px 10px 0 0" : 10,
                 padding: "18px 20px", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center",
               }}>
-              <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 18, color: selectedEng === engId ? "#f8fafc" : "#0f172a" }}>{eng.name}</span>
+              <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: 17, color: selectedEng === engId ? "#f8fafc" : "#0f172a" }}>{eng.name}</span>
               <div style={{ display: "flex", gap: 6 }}>
                 {SIZES.map(s => (
                   <span key={s} style={{
@@ -1195,23 +1195,23 @@ const SizingGuide = () => {
                               color: "#fff", background: SIZE_COLORS[s],
                               width: 28, height: 28, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
                             }}>{s}</span>
-                            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 14, fontWeight: 600, color: "#0f172a" }}>{SIZE_LABELS[s]}</span>
+                            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 600, color: "#0f172a" }}>{SIZE_LABELS[s]}</span>
                           </div>
                           <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: SIZE_COLORS[s] }}>{data.timeline}</span>
                         </div>
 
                         <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4, marginTop: 12 }}>Team</div>
-                        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", marginBottom: 12 }}>{data.team}</div>
+                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#475569", marginBottom: 12 }}>{data.team}</div>
 
                         <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: "#94a3b8", letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Sizing drivers</div>
-                        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5, marginBottom: 12 }}>{data.drivers}</div>
+                        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#64748b", lineHeight: 1.5, marginBottom: 12 }}>{data.drivers}</div>
 
                         <div style={{
                           background: isSelected ? "#fff" : "#f1f5f9",
                           borderRadius: 6, padding: "10px 12px", border: "1px solid #e2e8f0",
                         }}>
                           <div style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: SIZE_COLORS[s], letterSpacing: 1, textTransform: "uppercase", marginBottom: 4 }}>Representative deal</div>
-                          <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.55 }}>{data.example}</div>
+                          <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "#475569", lineHeight: 1.55 }}>{data.example}</div>
                         </div>
                       </div>
                     );
@@ -1226,7 +1226,7 @@ const SizingGuide = () => {
       <div style={{ marginBottom: 40 }}>
         <SectionLabel>Quick-reference sizing matrix</SectionLabel>
         <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'DM Sans', sans-serif", fontSize: 11 }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "'Inter', sans-serif", fontSize: 11 }}>
             <thead>
               <tr>
                 <th style={{ textAlign: "left", padding: "10px 12px", borderBottom: "2px solid #0f172a", fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, letterSpacing: 1, color: "#94a3b8", textTransform: "uppercase", minWidth: 160 }}>Engagement</th>
@@ -1263,7 +1263,7 @@ const SizingGuide = () => {
           ].map((it, i) => (
             <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
               <span style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 12, color: "#2563eb", marginTop: 1 }}>{i + 1}.</span>
-              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: "#cbd5e1", lineHeight: 1.6 }}>{it}</span>
+              <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, color: "#cbd5e1", lineHeight: 1.6 }}>{it}</span>
             </div>
           ))}
         </div>
@@ -1289,17 +1289,17 @@ function EngagementHub() {
   const e = ENGAGEMENTS[ae];
   const C = av === 0 ? e.cv : e.iv;
   return (
-    <div style={{ minHeight: "100vh", background: "#f8fafc", fontFamily: "'DM Sans', sans-serif" }}>
-      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet" />
+    <div style={{ minHeight: "100vh", background: "#f8fafc", fontFamily: "'Inter', sans-serif" }}>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
       <div style={{ position: "sticky", top: 0, zIndex: 10, background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
         <div style={{ display: "flex", gap: 0, padding: "12px 24px 0", borderBottom: "1px solid #e2e8f0", overflowX: "auto" }}>
           {ENGAGEMENTS.map((eng, i) => (
             <button key={eng.id} onClick={() => { setAe(i); setAv(0); setShowSizing(false); }}
-              style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: !showSizing && ae === i ? 600 : 400, color: !showSizing && ae === i ? "#0f172a" : "#94a3b8", background: "none", border: "none", borderBottom: !showSizing && ae === i ? "2px solid #0f172a" : "2px solid transparent", padding: "8px 14px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>
+              style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: !showSizing && ae === i ? 600 : 400, color: !showSizing && ae === i ? "#0f172a" : "#94a3b8", background: "none", border: "none", borderBottom: !showSizing && ae === i ? "2px solid #0f172a" : "2px solid transparent", padding: "8px 14px 12px", cursor: "pointer", whiteSpace: "nowrap" }}>
               {eng.label}
             </button>))}
           <button onClick={() => setShowSizing(true)}
-            style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, fontWeight: showSizing ? 600 : 400, color: showSizing ? "#dc2626" : "#94a3b8", background: "none", border: "none", borderBottom: showSizing ? "2px solid #dc2626" : "2px solid transparent", padding: "8px 14px 12px", cursor: "pointer", whiteSpace: "nowrap", marginLeft: "auto", display: "flex", alignItems: "center", gap: 6 }}>
+            style={{ fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: showSizing ? 600 : 400, color: showSizing ? "#dc2626" : "#94a3b8", background: "none", border: "none", borderBottom: showSizing ? "2px solid #dc2626" : "2px solid transparent", padding: "8px 14px 12px", cursor: "pointer", whiteSpace: "nowrap", marginLeft: "auto", display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ background: "#dc2626", color: "#fff", fontSize: 8, padding: "1px 5px", borderRadius: 2, letterSpacing: 0.5 }}>INT</span>Sizing Guide
           </button>
         </div>
